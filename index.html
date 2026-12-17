@@ -42,9 +42,15 @@
     }
     .gu-cta-pulse { animation: ctaGlowA 1.7s ease-in-out infinite; }
     .gu-cta-pulse:hover { animation: none; filter: brightness(1.06); }
-    /* Hide default Google Translate top bar for clean editorial UI */
-    .goog-te-banner-frame.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
-    body { top: 0 !important; position: static !important; }
+    /* Hide default Google Translate top bar, floating spinner badge, and inline top:40px shift */
+    .goog-te-banner-frame.skiptranslate,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+    .VIpgJd-ZVi9od-aZ2wEe-OiiCO,
+    iframe.skiptranslate,
+    #goog-gt-tt,
+    .goog-te-balloon-frame { display: none !important; visibility: hidden !important; opacity: 0 !important; }
+    html.translated-ltr body, html.translated-rtl body, body { top: 0 !important; margin-top: 0 !important; position: static !important; }
     #google_translate_element { display: none !important; }
   </style>
 </head>
@@ -55,19 +61,19 @@
   <div id="view-front">
     <header class="fixed top-0 left-0 right-0 z-30 bg-white/75 backdrop-blur-md border-b border-black/[0.04]">
       <div class="max-w-6xl mx-auto px-5 sm:px-10 h-16 flex items-center justify-between">
-        <a href="#top" class="flex items-center gap-2.5 text-[#1A1918]">
+        <a href="#top" class="flex items-center gap-2 text-[#1A1918] shrink-0 whitespace-nowrap">
           <svg class="w-6 h-6 text-[#9C8278] shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35">
             <path d="M5 22V13a9 9 0 0 1 18 0v9" />
             <circle cx="14" cy="13" r="3" />
             <line x1="3" y1="22" x2="25" y2="22" />
           </svg>
-          <span class="flex items-center gap-2"><span class="text-sm font-semibold tracking-tight">웰어스 파트너십</span><span class="text-black/20 text-xs font-light">|</span><span class="inline-flex items-baseline gap-0.5 text-[13px] font-bold tracking-tight" style="color:#0095D9">atom<span class="text-[12px] font-semibold">美</span></span><span class="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-medium tracking-wider uppercase bg-[#FAF9F7] border border-[#E9E4DF] text-[#76716D]">Well Us</span></span>
+          <span class="flex items-center gap-2"><span class="text-sm font-semibold tracking-tight">웰어스 파트너십</span><span class="text-black/20 text-xs font-light">|</span><span class="notranslate inline-flex items-baseline gap-0.5 text-[13px] font-bold tracking-tight" style="color:#0095D9">atom<span class="text-[12px] font-semibold">美</span></span><span class="notranslate hidden md:inline-block px-1.5 py-0.5 text-[10px] font-medium tracking-wider uppercase bg-[#FAF9F7] border border-[#E9E4DF] text-[#76716D]">Well Us</span></span>
         </a>
-        <div class="flex items-center gap-4 sm:gap-6 text-xs text-[#1A1918]">
-          <a href="b/" class="px-2.5 py-1 border border-[#E9E4DF] text-[#76716D] hover:text-[#1A1918] transition-colors">B안(스카이) 비교</a><button onclick="setView('admin')" class="hover:text-[#9C8278] transition-colors cursor-pointer font-medium">관리자 어드민</button>
+        <div class="flex items-center gap-2.5 sm:gap-4 text-xs text-[#1A1918] whitespace-nowrap">
+          <a href="b/" class="hidden lg:inline-block px-2.5 py-1 border border-[#E9E4DF] text-[#76716D] hover:text-[#1A1918] transition-colors whitespace-nowrap">B안(스카이) 비교</a><button onclick="setView('admin')" class="hover:text-[#9C8278] transition-colors cursor-pointer font-medium whitespace-nowrap">관리자 어드민</button>
           <span class="text-black/20">|</span>
           <select id="langSwitcher" aria-label="언어 선택" onchange="switchSiteLanguage(this.value)" class="notranslate bg-transparent text-xs text-[#6F6A66] hover:text-[#1A1918] border border-transparent hover:border-[#E9E4DF] px-1.5 py-1 cursor-pointer focus:outline-none focus:border-[#9C8278]"><option value="ko">🌐 한국어</option><option value="en">🌐 English</option><option value="ja">🌐 日本語</option><option value="zh-CN">🌐 中文</option><option value="vi">🌐 Tiếng Việt</option><option value="id">🌐 Bahasa ID</option><option value="es">🌐 Español</option></select>
-          <a href="#consult" class="gu-btn px-3.5 py-1.5 bg-[#9C8278] text-white font-medium hover:bg-[#856B61]">상담 예약</a>
+          <a href="#consult" class="gu-btn px-3 sm:px-3.5 py-1.5 bg-[#9C8278] text-white font-medium hover:bg-[#856B61] whitespace-nowrap">상담 예약</a>
         </div>
       </div>
     </header>
@@ -1796,7 +1802,7 @@
         <article onclick="openLecture('${s.id}')" class="gu-float-card bg-white border border-[#EFECE9] overflow-hidden cursor-pointer flex flex-col justify-between group">
           <div>
             <div class="relative aspect-video bg-[#1A1918] overflow-hidden">
-              <img src="https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg" alt="${s.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src="https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg" alt="${s.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
               <div class="absolute top-3 left-3 px-2.5 py-1 bg-white/90 text-[#1A1918] text-[11px] font-semibold">${s.personaTag}</div>
               <div class="absolute bottom-3 right-3 px-2 py-0.5 bg-black/80 text-white text-[11px] font-medium tabular-nums">${s.duration}</div>
@@ -2007,6 +2013,9 @@
       if (target !== 'ko') {
         setGoogTransCookie(target);
       }
+      // Keep body top locked to 0 even when Google Translate injects inline top:40px
+      const lockBodyTop = () => { if (document.body && document.body.style.top && document.body.style.top !== '0px') document.body.style.top = '0px'; };
+      new MutationObserver(lockBodyTop).observe(document.body, { attributes: true, attributeFilter: ['style'] });
       const script = document.createElement('script');
       script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
       script.async = true;
