@@ -605,6 +605,7 @@
 
       </div>
     </main>
+  </div>
 
     <!-- Admin Plain-Korean Glossary & Usage Modal -->
     <div id="adminGuideModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) this.classList.add('hidden')">
@@ -1387,35 +1388,6 @@
       const ctxInput = document.getElementById('cCtx');
       if (ctxInput) ctxInput.value = `[유형진단] ${p.title} (${p.start})`;
       document.getElementById('plans').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    renderQuizStep();
-      } else {
-        finalType = Object.entries(qScores).sort((a, b) => b[1] - a[1])[0][0];
-        const p = quizProfiles[finalType];
-        document.getElementById('rTag').textContent = p.tag;
-        document.getElementById('rTitle').textContent = p.title;
-        document.getElementById('rDesc').textContent = p.desc;
-        document.getElementById('rStart').textContent = p.start;
-        document.getElementById('rStarter').textContent = p.starter;
-        document.getElementById('quizPlay').classList.add('hidden');
-        document.getElementById('quizResult').classList.remove('hidden');
-      }
-    };
-
-    window.resetQuiz = () => {
-      qIdx = 0;
-      qScores = { consumer: 0, editor: 0, shop: 0 };
-      document.getElementById('quizResult').classList.add('hidden');
-      document.getElementById('quizPlay').classList.remove('hidden');
-      renderQuizStep();
-    };
-
-    document.getElementById('rApplyBtn').addEventListener('click', () => {
-      const p = quizProfiles[finalType];
-      const ctxInput = document.getElementById('cCtx');
-      if (ctxInput) ctxInput.value = `[유형진단] ${p.title} (${p.start})`;
-      document.getElementById('consult').scrollIntoView({ behavior: 'smooth' });
     });
 
     renderQuizStep();
