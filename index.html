@@ -373,7 +373,7 @@
         </div>
 
         <div class="pt-4 border-t border-[#EFECE9] flex flex-wrap items-center justify-between gap-3">
-          <a id="lYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-[#76716D] underline hover:text-[#1A1918]">유튜브 원본 영상 보기 ↗</a>
+          <button type="button" onclick="openNextLecture()" class="text-sm font-medium text-[#55504C] hover:text-[#1A1918] underline cursor-pointer">다음 강연 이어서 보기 →</button>
           <a href="#consult" onclick="applyLectureToConsult()" class="gu-btn gu-cta-pulse inline-flex items-center gap-2.5 px-7 py-4 bg-[#9C8278] text-white text-sm sm:text-base font-bold tracking-tight shadow-md">
             <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
             <span>이 강의 주제로 1:1 로드맵 상담 ———&gt;</span>
@@ -1906,7 +1906,7 @@
       document.getElementById('lSpeaker').textContent = `${l.speaker} · ${l.personaTag}`;
       document.getElementById('lMeta').textContent = `${l.date} · ${l.event} · ${l.duration}`;
       document.getElementById('lTitle').textContent = l.title;
-      document.getElementById('lIframe').src = `https://www.youtube.com/embed/${l.videoId}?rel=0`;
+      document.getElementById('lIframe').src = `https://www.youtube.com/embed/${l.videoId}?rel=0&modestbranding=1`;
       document.getElementById('lSummary').textContent = l.summary;
       document.getElementById('lPoints').innerHTML = l.points.map((p, i) => `
         <div class="p-3 bg-[#FAF9F7] border border-[#EFECE9] flex items-start gap-2.5">
@@ -1921,8 +1921,15 @@
         </div>
       `).join('');
       document.getElementById('lAction').textContent = l.action;
-      document.getElementById('lYoutubeLink').href = `https://www.youtube.com/watch?v=${l.videoId}&list=PL47N1Rk3Vww66OB8x9C6ngT3AbF5RpCBR`;
+      
       document.getElementById('lectureModal').classList.remove('hidden');
+    }
+
+    function openNextLecture() {
+      if (!currentLecture) return;
+      const idx = LECTURES.findIndex((x) => x.id === currentLecture.id);
+      const next = LECTURES[(idx + 1) % LECTURES.length];
+      if (next) openLecture(next.id);
     }
 
     function closeLecture() {
