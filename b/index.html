@@ -34,6 +34,12 @@
     .gu-tab-active { color: #161B1F; font-weight: 600; border-bottom: 2px solid #5E8FA8; }
     .gu-btn { transition: transform 140ms var(--ease), opacity 150ms ease; }
     .gu-btn:active { transform: scale(0.98); }
+    @keyframes ctaGlowB {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(94, 143, 168, 0.55); filter: brightness(1); }
+      50% { box-shadow: 0 0 0 10px rgba(94, 143, 168, 0); filter: brightness(1.12); }
+    }
+    .gu-cta-pulse { animation: ctaGlowB 1.7s ease-in-out infinite; }
+    .gu-cta-pulse:hover { animation: none; filter: brightness(1.06); }
   </style>
 </head>
 <body class="m-0 p-0 antialiased bg-white text-[#161B1F]">
@@ -212,7 +218,7 @@
         <div id="mFaqs" class="space-y-3 text-xs sm:text-sm"></div>
         <div class="pt-4 border-t border-[#E2E8EE] flex flex-wrap items-center justify-between gap-3">
           <span class="text-xs text-[#626D75]">공식 인증·가격·평균 후원수당 공지 기준 안내</span>
-          <a href="#consult" onclick="closeArticle()" class="gu-btn px-5 py-2.5 bg-[#5E8FA8] text-white text-xs font-medium">이 주제로 1:1 로드맵 상담 ———&gt;</a>
+          <a href="#consult" onclick="closeArticle()" class="gu-btn gu-cta-pulse inline-flex items-center gap-2.5 px-7 py-4 bg-[#5E8FA8] text-white text-sm sm:text-base font-bold tracking-tight shadow-md"><span class="w-2 h-2 rounded-full bg-white animate-ping"></span><span>이 주제로 1:1 로드맵 상담 ———&gt;</span></a>
         </div>
       </div>
     </div>
