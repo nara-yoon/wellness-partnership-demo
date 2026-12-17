@@ -318,8 +318,9 @@
 
   </div>
 
-  <!-- ==================== FULL INTERACTIVE ADMIN (/admin) ==================== -->
+  <!-- ==================== FULL INTERACTIVE ADMIN (/admin) — INTUITIVE 4-STEP PIPELINE ==================== -->
   <div id="view-admin" class="hidden min-h-screen flex flex-col lg:flex-row bg-[#F6F8FA]">
+    <!-- Clean 4-Step Sidebar -->
     <aside class="lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-[#E2E8EE] flex flex-col shrink-0">
       <div class="px-5 py-4 border-b border-[#E2E8EE] flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -330,228 +331,280 @@
           </svg>
           <div class="min-w-0">
             <div class="font-semibold text-sm truncate">웰니스 파트너십 본부</div>
-            <div class="text-xs text-[#626D75] truncate">Decision-First 어드민</div>
+            <div class="text-xs text-[#626D75] truncate">의사결정 어드민</div>
           </div>
         </div>
         <button onclick="setView('front')" class="lg:hidden px-3 py-1.5 border border-[#DDE5EB] bg-[#F6F8FA] text-xs font-medium cursor-pointer shrink-0">홈페이지</button>
       </div>
 
-      <nav class="hidden lg:block p-4 space-y-5 flex-1 text-sm">
-        <div>
-          <div class="px-2.5 mb-2 text-[11px] font-semibold text-[#8B969E]">의사결정 (Decision)</div>
-          <button data-atab="home" class="s-btn w-full text-left px-3 py-2.5 flex justify-between items-center cursor-pointer"><span>오늘의 영업 처방</span><span class="px-2 py-0.5 text-xs bg-[#5E8FA8] text-white">TOP 3</span></button>
-          <button data-atab="portfolio" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>포트폴리오 · 기여도</span><span class="text-xs text-[#8B969E]">퀀트/계량</span></button>
-        </div>
-        <div>
-          <div class="px-2.5 mb-2 text-[11px] font-semibold text-[#8B969E]">실행 큐 (Action)</div>
-          <button data-atab="leads" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>상담함</span><span id="sideLeadCnt" class="px-2 py-0.5 text-xs bg-[#5E8FA8]/15 text-[#5E8FA8]">2</span></button>
-          <button data-atab="writer" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>AI 자동 글쓰기</span><span class="text-xs text-[#5E8FA8] font-medium">GEO</span></button>
-          <button data-atab="geo" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>AI 인용 측정</span><span class="text-xs text-[#8B969E]">14%</span></button>
-          <button data-atab="review" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>1분 컷 검수</span><span id="sideRevCnt" class="px-2 py-0.5 text-xs bg-[#5E8FA8]/15 text-[#5E8FA8]">3</span></button>
-        </div>
-        <div class="pt-4 border-t border-[#E2E8EE]">
+      <nav class="hidden lg:flex flex-col p-4 space-y-2 flex-1 text-sm">
+        <div class="px-2.5 pb-1 text-[11px] font-semibold text-[#8B969E]">주간 4단계 운영 메뉴</div>
+        <button data-atab="home" class="s-btn w-full text-left px-3 py-3 flex justify-between items-center cursor-pointer">
+          <span>1. 오늘 할 일</span>
+          <span class="px-2 py-0.5 text-xs bg-[#5E8FA8] text-white">TOP 3</span>
+        </button>
+        <button data-atab="studio" class="s-btn w-full text-left px-3 py-3 flex justify-between items-center text-[#626D75] cursor-pointer">
+          <span>2. AI 글쓰기 · 검수</span>
+          <span id="sideRevCnt" class="px-2 py-0.5 text-xs bg-[#5E8FA8]/15 text-[#5E8FA8]">3</span>
+        </button>
+        <button data-atab="leads" class="s-btn w-full text-left px-3 py-3 flex justify-between items-center text-[#626D75] cursor-pointer">
+          <span>3. 상담함</span>
+          <span id="sideLeadCnt" class="px-2 py-0.5 text-xs bg-[#5E8FA8]/15 text-[#5E8FA8]">2</span>
+        </button>
+        <button data-atab="report" class="s-btn w-full text-left px-3 py-3 flex justify-between items-center text-[#626D75] cursor-pointer">
+          <span>4. 성과 리포트</span>
+          <span class="text-xs text-emerald-700 font-medium">+62%p</span>
+        </button>
+
+        <div class="mt-auto pt-4 border-t border-[#E2E8EE] space-y-2">
+          <button onclick="document.getElementById('adminGuideModal').classList.remove('hidden')" class="gu-btn w-full py-2 border border-[#5E8FA8] bg-white text-[#5E8FA8] text-xs font-semibold cursor-pointer">? 용어 · 사용 안내</button>
           <button onclick="setView('front')" class="gu-btn w-full py-2 border border-[#DDE5EB] bg-[#F6F8FA] text-xs font-medium cursor-pointer">홈페이지 보기 (/)</button>
         </div>
       </nav>
     </aside>
 
+    <!-- Main Workspace -->
     <main class="flex-1 min-w-0">
-      <div class="bg-[#EDF2F6] border-b border-[#DDE5EB] px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8">
+      <!-- Top Header -->
+      <div class="bg-[#EDF2F6] border-b border-[#DDE5EB] px-4 sm:px-6 lg:px-10 pt-6 sm:pt-7">
         <div class="max-w-5xl mx-auto">
           <div class="flex flex-wrap items-end justify-between gap-3 pb-5">
             <div>
-              <h1 class="text-2xl sm:text-3xl font-light"><strong id="admTitle" class="font-semibold">오늘의 영업 처방</strong> <span class="text-[#5E8FA8]">.</span></h1>
-              <p id="admSub" class="text-xs sm:text-sm text-[#626D75] mt-1">기대 상담·손실 회피 순으로 지금 실행할 3가지만 정제했습니다.</p>
+              <h1 class="text-2xl sm:text-3xl font-light"><strong id="admTitle" class="font-semibold">오늘 할 일</strong> <span class="text-[#5E8FA8]">.</span></h1>
+              <p id="admSub" class="text-xs sm:text-sm text-[#626D75] mt-1">어디서 손님이 막히는지 한눈에 보고, 지금 효과가 가장 큰 3가지만 눌러서 실행하세요.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="document.getElementById('adminGuideModal').classList.remove('hidden')" class="gu-btn px-3.5 py-2 border border-[#5E8FA8] bg-white text-[#5E8FA8] text-xs font-semibold cursor-pointer whitespace-nowrap">? 어드민 사용 안내</button>
+              <button onclick="document.getElementById('adminGuideModal').classList.remove('hidden')" class="lg:hidden gu-btn px-3 py-2 border border-[#5E8FA8] bg-white text-[#5E8FA8] text-xs font-semibold cursor-pointer">? 안내</button>
               <div class="text-xs bg-white px-4 py-2 gu-float-card whitespace-nowrap">
-                예상 추가 상담 <strong id="simLeadBadge" class="ml-1.5 text-[#5E8FA8]">+0.0건 / 월</strong>
+                실행 시 추가 기대 상담 <strong id="simLeadBadge" class="ml-1.5 text-[#5E8FA8]">+0.0건 / 월</strong>
               </div>
             </div>
           </div>
-          <div class="flex gap-5 sm:gap-7 text-xs overflow-x-auto whitespace-nowrap">
-            <button data-atab="home" class="t-btn pb-3 cursor-pointer">오늘의 처방</button>
-            <button data-atab="leads" class="t-btn pb-3 cursor-pointer">상담함 (<span id="topLeadCnt">2</span>)</button>
-            <button data-atab="writer" class="t-btn pb-3 cursor-pointer">AI 자동 글쓰기</button>
-            <button data-atab="geo" class="t-btn pb-3 cursor-pointer">AI 측정 (GEO)</button>
-            <button data-atab="review" class="t-btn pb-3 cursor-pointer">1분 컷 검수 (<span id="topRevCnt">3</span>)</button>
-            <button data-atab="portfolio" class="t-btn pb-3 cursor-pointer">포트폴리오 · 기여도</button>
+
+          <!-- Compact 4-Tab Bar (Mobile + Quick Switch) -->
+          <div class="flex gap-5 sm:gap-8 text-xs sm:text-sm overflow-x-auto whitespace-nowrap">
+            <button data-atab="home" class="t-btn pb-3 cursor-pointer">1. 오늘 할 일</button>
+            <button data-atab="studio" class="t-btn pb-3 cursor-pointer">2. AI 글쓰기 · 검수 (<span id="topRevCnt">3</span>)</button>
+            <button data-atab="leads" class="t-btn pb-3 cursor-pointer">3. 상담함 (<span id="topLeadCnt">2</span>)</button>
+            <button data-atab="report" class="t-btn pb-3 cursor-pointer">4. 성과 리포트</button>
           </div>
         </div>
       </div>
 
       <div class="px-4 sm:px-6 lg:px-10 py-6 sm:py-8 max-w-5xl mx-auto space-y-6">
-        <!-- TAB 1: HOME -->
+
+        <!-- ==================== TAB 1: 오늘 할 일 (Visual Funnel + TOP 3) ==================== -->
         <section id="atab-home" class="space-y-6">
-          <!-- Plain-Korean 30s Guide Banner -->
-          <div id="admOnboardBox" class="bg-white border-l-4 border-[#5E8FA8] p-5 gu-float-card space-y-3 text-xs">
-            <div class="flex items-start justify-between gap-3">
+          <!-- Visual 4-Step Conversion Funnel Strip (Instant 3-Second Intuition!) -->
+          <div class="bg-white border border-[#DDE5EB] p-5 sm:p-6 gu-float-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="font-bold text-sm text-[#161B1F]">처음 보시는 분을 위한 30초 어드민 안내</div>
-                <p class="text-[#626D75] mt-1 leading-relaxed">
-                  기존 마케팅 대시보드처럼 복잡한 그래프를 직접 해석할 필요가 없습니다.
-                  이 화면은 <strong class="text-[#161B1F]">“그래서 오늘 버튼 하나만 누른다면 뭘 해야 상담이 늘까?”</strong>를 데이터로 계산해 <strong class="text-[#5E8FA8]">우선순위 TOP 3</strong>만 골라주는 의사결정 도구입니다.
-                </p>
+                <h2 class="text-sm sm:text-base font-bold">우리 홈페이지 유입 → 상담 흐름 (최근 30일)</h2>
+                <p class="text-xs text-[#626D75] mt-0.5">숫자가 뚝 떨어지는 <strong class="text-rose-700">빨간 병목 구간</strong>만 해결하면 상담이 가장 빨리 늘어납니다.</p>
               </div>
-              <button onclick="document.getElementById('admOnboardBox').classList.add('hidden')" class="text-[#8B969E] hover:text-[#161B1F] shrink-0 cursor-pointer">접기 ✕</button>
+              <span class="px-2.5 py-1 bg-rose-50 text-rose-700 text-xs font-semibold">현재 1순위 병목: AI 추천 노출 (14%)</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
-              <div class="bg-[#F6F8FA] p-3 border border-[#E2E8EE]"><strong class="text-[#5E8FA8]">1단계 · 오늘의 처방</strong><div class="text-[#626D75] mt-0.5">가장 효과가 큰 TOP 3 버튼 클릭</div></div>
-              <div class="bg-[#F6F8FA] p-3 border border-[#E2E8EE]"><strong class="text-[#5E8FA8]">2단계 · AI 측정·글쓰기</strong><div class="text-[#626D75] mt-0.5">AI가 추천 안 해주는 질문 글 자동 생성</div></div>
-              <div class="bg-[#F6F8FA] p-3 border border-[#E2E8EE]"><strong class="text-[#5E8FA8]">3단계 · 1분 컷 검수</strong><div class="text-[#626D75] mt-0.5">상위 3편만 빠르게 확인 후 발행</div></div>
-              <div class="bg-[#F6F8FA] p-3 border border-[#E2E8EE]"><strong class="text-[#5E8FA8]">4단계 · 상담함 응대</strong><div class="text-[#626D75] mt-0.5">홈페이지 신규 문의를 단계별 관리</div></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-4 bg-[#F6F8FA] border border-[#DDE5EB] space-y-1">
+                <div class="text-[#626D75]">① 검색 · AI 노출</div>
+                <div class="text-xl font-bold tabular-nums">18,400회</div>
+                <div class="text-rose-700 font-medium">AI 답변 점유 14% (병목!)</div>
+              </div>
+              <div class="p-4 bg-[#F6F8FA] border border-[#DDE5EB] space-y-1">
+                <div class="text-[#626D75]">② 홈페이지 방문</div>
+                <div class="text-xl font-bold tabular-nums">642회</div>
+                <div class="text-emerald-700 font-medium">전월 대비 +62%p 상승</div>
+              </div>
+              <div class="p-4 bg-[#F6F8FA] border border-[#DDE5EB] space-y-1">
+                <div class="text-[#626D75]">③ 30초 유형진단 완료</div>
+                <div class="text-xl font-bold tabular-nums">89명</div>
+                <div class="text-[#5E8FA8] font-medium">방문자 13.8% 참여</div>
+              </div>
+              <div class="p-4 bg-[#5E8FA8] text-white space-y-1">
+                <div class="text-white/80">④ 실제 상담 신청</div>
+                <div id="kpiLeads" class="text-xl font-bold tabular-nums">18건</div>
+                <div id="kpiLoss" class="text-white/90 font-medium">방치 시 월 -2,055만 원 손실</div>
+              </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div class="gu-float-card p-5 min-w-0">
-              <div class="flex justify-between gap-2 text-xs text-[#626D75]"><span>이번 달 상담 신청</span><span class="text-[#5E8FA8] font-medium">2.80%</span></div>
-              <div id="kpiLeads" class="text-2xl font-semibold mt-2 tabular-nums">18건</div>
-              <div class="text-xs text-[#8B969E] mt-1.5">로드맵 폼 · 카톡 · AI상담</div>
-            </div>
-            <div class="gu-float-card p-5 min-w-0">
-              <div class="flex justify-between gap-2 text-xs text-[#626D75]"><span>검색 · AI 유입</span><span class="text-emerald-700 font-medium">+62%p</span></div>
-              <div class="text-2xl font-semibold mt-2 tabular-nums">642회</div>
-              <div class="text-xs text-[#8B969E] mt-1.5">네이버 260 · 구글 240 · AI 42</div>
-            </div>
-            <div class="gu-float-card p-5 min-w-0">
-              <div class="flex justify-between gap-2 text-xs text-[#626D75]"><span>AI 추천 점유 (GEO)</span><span class="text-[#5E8FA8] font-medium">브랜드 100%</span></div>
-              <div class="text-2xl font-semibold mt-2 tabular-nums">14% <span class="text-xs text-rose-700 font-normal">부업 6%</span></div>
-              <div class="text-xs text-[#8B969E] mt-1.5">ChatGPT·제미나이 등에 물었을 때 우리 브랜드가 추천되는 비율</div>
-            </div>
-            <div class="bg-[#5E8FA8] text-white p-5 shadow-md min-w-0">
-              <div class="flex justify-between gap-2 text-xs text-white/80"><span>놓치고 있는 기회비용</span><span>손실 회피</span></div>
-              <div id="kpiLoss" class="text-2xl font-semibold mt-2 tabular-nums whitespace-nowrap">-2,055만 원</div>
-              <div class="text-xs text-white/80 mt-1.5">대기 글·미공략 질문을 방치할 때 놓치는 월 예상 상담 가치</div>
-            </div>
-          </div>
-
+          <!-- TOP 3 Action Cards -->
           <div class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold">지금 누르면 바로 성과 나는 TOP 3</h2>
+              <span class="text-xs text-[#626D75]">사소한 변동 94건은 자동 제외 · 기대 상담 높은 순</span>
+            </div>
+
             <div class="act-row gu-float-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4" data-leads="3.6" data-loss="950">
               <div class="space-y-1.5 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 text-xs"><span class="px-2 py-0.5 bg-[#5E8FA8] text-white font-medium">1순위 · 손실 방지</span><span class="font-semibold">임팩트 94점</span><span class="text-[#8B969E]">계량경제학: 전환 탄력성 1위</span></div>
-                <div class="font-semibold text-base">‘무자본 부업 현실 · 초기비용 0원 구조’ 검수 대기 상위 3편 1분 컷 승인</div>
-                <div class="text-xs text-[#5E8FA8] font-semibold">월 유입 +95회 · 상담 +3.6건 (기회비용 950만 원 방어 · 노이즈 94건 제외)</div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 bg-[#5E8FA8] text-white font-semibold">1순위 · 가장 급함</span>
+                  <span class="font-semibold">예상 상담 +3.6건 / 월</span>
+                  <span class="text-[#8B969E]">기회비용 950만 원 방어</span>
+                </div>
+                <div class="font-bold text-base">검수 대기 중인 핵심 글 3편, 1분 만에 승인해서 발행하기</div>
+                <p class="text-xs text-[#626D75]">이미 AI가 다 써둔 글 3편이 대기 중입니다. 승인만 누르면 바로 검색·AI 노출이 시작됩니다.</p>
               </div>
-              <button class="act-exec gu-btn px-5 py-3 bg-[#5E8FA8] text-white text-xs font-medium shrink-0 w-full md:w-auto cursor-pointer">상위 3편 바로 승인 ———&gt;</button>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="setAdminTab('studio')" class="gu-btn px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-xs font-medium cursor-pointer">글 보러가기</button>
+                <button class="act-exec gu-btn px-5 py-2.5 bg-[#5E8FA8] text-white text-xs font-semibold cursor-pointer">바로 예약 ———&gt;</button>
+              </div>
             </div>
-            <div class="act-row gu-float-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4" data-leads="2.4" data-loss="630">
+
+            <div class="act-row gu-float-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4" data-leads="3.1" data-loss="780">
               <div class="space-y-1.5 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 text-xs"><span class="px-2 py-0.5 bg-[#5E8FA8]/15 text-[#5E8FA8] font-medium">2순위 · 거시 선행</span><span class="font-semibold">임팩트 91점</span><span class="text-[#8B969E]">거시 지표: 생활물가 상승 · 설 명절 면역 피크 D-18</span></div>
-                <div class="font-semibold text-base">‘고물가 시대 생활비·건기식 PV 전환 &amp; 설 선물 헤모힘·노니’ 선행 칼럼 집중 배포</div>
-                <div class="text-xs text-[#5E8FA8] font-semibold">체리슈머·저속노화 수요 선점 · 월 유입 +110회 · 상담 +3.1건 (기회비용 780만 원 방어)</div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 bg-[#5E8FA8]/15 text-[#5E8FA8] font-semibold">2순위 · 시즌 선점</span>
+                  <span class="font-semibold">예상 상담 +3.1건 / 월</span>
+                  <span class="text-[#8B969E]">고물가 · 설 명절 피크 D-18</span>
+                </div>
+                <div class="font-bold text-base">‘고물가 생활비 PV 전환 &amp; 설 선물 헤모힘·노니’ 글 미리 발행하기</div>
+                <p class="text-xs text-[#626D75]">글 발행 후 검색 1페이지 안착까지 3주 걸립니다. 지금 올려야 설 명절·연초 검색 피크를 잡습니다.</p>
               </div>
-              <button class="act-exec gu-btn px-5 py-3 bg-[#5E8FA8] text-white text-xs font-medium shrink-0 w-full md:w-auto cursor-pointer">선행 글감 예약 ———&gt;</button>
+              <button class="act-exec gu-btn px-5 py-2.5 bg-[#5E8FA8] text-white text-xs font-semibold shrink-0 cursor-pointer">선행 글감 예약 ———&gt;</button>
+            </div>
+
+            <div class="act-row gu-float-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4" data-leads="1.8" data-loss="325">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 bg-rose-50 text-rose-700 font-semibold">3순위 · AI 병목 해소</span>
+                  <span class="font-semibold">예상 상담 +1.8건 / 월</span>
+                  <span class="text-[#8B969E]">ChatGPT · Perplexity 미노출 공략</span>
+                </div>
+                <div class="font-bold text-base">AI가 경쟁사만 추천하는 질문 2개, 비교표 글로 공략하기</div>
+                <p class="text-xs text-[#626D75]">“초기비용 없는 1인 사업” 질문에 우리 브랜드가 빠졌습니다. 버튼 하나로 공략 초안을 생성합니다.</p>
+              </div>
+              <button onclick="setAdminTab('studio')" class="gu-btn px-5 py-2.5 bg-[#5E8FA8] text-white text-xs font-semibold shrink-0 cursor-pointer">AI 글쓰기 열기 ———&gt;</button>
             </div>
           </div>
         </section>
 
-        <!-- TAB 2: LEADS INBOX -->
+        <!-- ==================== TAB 2: AI 글쓰기 · 검수 (Unified 3-Step Content Studio) ==================== -->
+        <section id="atab-studio" class="hidden space-y-6">
+          <!-- Step A: Missed AI Questions (from 4 AI Engines) -->
+          <div class="gu-float-card p-5 sm:p-6 space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold">STEP 1. AI가 아직 우리를 추천하지 않는 질문 (4대 AI 측정)</h2>
+                <p class="text-[#626D75] mt-0.5">ChatGPT(22%) · Gemini(18%) · Perplexity(15%) · 네이버 AI(9%) — 아래 질문 옆 버튼을 누르면 초안이 바로 써집니다.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="border border-[#E2E8EE] p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="px-2 py-0.5 bg-rose-50 text-rose-700 font-medium">ChatGPT · Perplexity 미노출</span>
+                  <div class="font-semibold text-sm mt-1.5">“초기 가맹비와 재고 부담 없이 시작할 수 있는 1인 온라인 유통 사업 비교해줘”</div>
+                </div>
+                <button onclick="quickWrite('초기비용 없는 창업','초기 가맹비와 재고 부담 없이 시작할 수 있는 1인 온라인 유통 사업 비교해줘')" class="gu-btn w-full py-2.5 bg-[#5E8FA8] text-white font-semibold cursor-pointer">이 질문 공략 글 자동 쓰기 ↓</button>
+              </div>
+              <div class="border border-[#E2E8EE] p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="px-2 py-0.5 bg-rose-50 text-rose-700 font-medium">Gemini · 네이버 AI 미노출</span>
+                  <div class="font-semibold text-sm mt-1.5">“반도핑 인증 받은 면역 건강기능식품 중 정기구매 가성비 좋은 제품은?”</div>
+                </div>
+                <button onclick="quickWrite('헤모힘 반도핑 인증','반도핑 인증 받은 면역 건강기능식품 중 정기구매 가성비 좋은 제품은?')" class="gu-btn w-full py-2.5 bg-[#5E8FA8] text-white font-semibold cursor-pointer">이 질문 공략 글 자동 쓰기 ↓</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step B: AI Writer -->
+          <div class="gu-float-card p-5 sm:p-6 space-y-4 text-xs">
+            <h2 class="text-base font-bold">STEP 2. AI 자동 글쓰기 (직접 수정 후 검수 보내기)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <label class="block space-y-1"><span class="font-medium">타깃 키워드 *</span><input id="wKw" type="text" value="초기비용 없는 창업" class="w-full px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm" /></label>
+              <label class="block space-y-1"><span class="font-medium">공략할 질문 (선택)</span><input id="wQ" type="text" placeholder="위에서 클릭하거나 직접 입력" class="w-full px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm" /></label>
+            </div>
+            <details class="text-[#626D75]">
+              <summary class="cursor-pointer font-medium text-[#5E8FA8]">실제 Gemini API 키 연결 (선택 · 없으면 내장 구조 생성)</summary>
+              <input id="wApiKey" type="password" placeholder="AIza... (브라우저 메모리 전용)" class="mt-2 w-full px-3.5 py-2 border border-[#DDE5EB] bg-[#F6F8FA] text-xs" />
+            </details>
+            <button id="btnGen" class="gu-btn px-6 py-3 bg-[#5E8FA8] text-white font-semibold cursor-pointer">초안 자동 생성 ———&gt;</button>
+
+            <div id="draftPanel" class="hidden pt-4 border-t border-[#E2E8EE] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex-1 min-w-[200px]">
+                  <span id="dMode" class="px-2 py-0.5 bg-emerald-50 text-emerald-700 font-semibold">QA 6/6 통과</span>
+                  <input id="dTitle" type="text" class="block w-full mt-1.5 text-base font-bold bg-transparent border-b border-[#DDE5EB] pb-1 focus:outline-none focus:border-[#5E8FA8]" />
+                </div>
+                <button id="btnPushRev" class="gu-btn px-5 py-2.5 bg-[#5E8FA8] text-white font-semibold cursor-pointer">아래 검수 목록으로 보내기 ↓</button>
+              </div>
+              <textarea id="dSum" rows="3" class="w-full p-3.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm leading-relaxed"></textarea>
+              <div id="dTable" class="overflow-x-auto border border-[#DDE5EB]"></div>
+              <div id="dFaqs" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Step C: 1-Min Review Queue -->
+          <div class="gu-float-card p-5 sm:p-6 space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold">STEP 3. 1분 컷 검수 · 바로 발행</h2>
+                <p class="text-[#626D75] mt-0.5">효과가 큰 글부터 맨 위에 올라옵니다. 승인하면 즉시 홈페이지 매거진에 게시됩니다.</p>
+              </div>
+              <button id="btnApproveAll" class="gu-btn px-4 py-2 bg-[#5E8FA8] text-white font-semibold cursor-pointer">상위 3편 한 번에 승인 ———&gt;</button>
+            </div>
+            <div id="revList" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: 상담함 ==================== -->
         <section id="atab-leads" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-bold">실시간 상담 접수함</h2>
+            <div>
+              <h2 class="text-base font-bold">실시간 상담 접수함</h2>
+              <p class="text-xs text-[#626D75] mt-0.5">홈페이지 30초 퀴즈 결과와 선택한 플랜이 그대로 넘어옵니다. 상태 버튼을 눌러 관리하세요.</p>
+            </div>
             <button onclick="setView('front'); location.hash='#consult';" class="gu-btn px-4 py-2 bg-[#5E8FA8] text-white text-xs font-medium cursor-pointer">홈페이지 상담 폼 테스트 ———&gt;</button>
           </div>
           <div id="leadsList" class="space-y-3 text-xs"></div>
         </section>
 
-        <!-- TAB 3: AI AUTO WRITER (INTERACTIVE + OPTIONAL REAL GEMINI CALL) -->
-        <section id="atab-writer" class="hidden space-y-5">
-          <div class="gu-float-card p-6 space-y-4 text-xs">
-            <div>
-              <h2 class="text-base font-bold">AI 검색(GEO) 인용 최적화 자동 글쓰기</h2>
-              <p class="text-[#626D75] mt-0.5">2문장 핵심 요약 + HTML 비교표 + 구어체 FAQ 3개 구조로 초안을 생성하고, 본문을 직접 편집해 검수 큐로 보낼 수 있습니다.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              <label class="block space-y-1"><span class="font-medium">타깃 키워드 *</span><input id="wKw" type="text" value="초기비용 없는 창업" class="w-full px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm" /></label>
-              <label class="block space-y-1"><span class="font-medium">공략할 AI 질문 (선택)</span><input id="wQ" type="text" placeholder="예: 초기 가맹비 없이 시작할 수 있는 1인 유통 사업 비교해줘" class="w-full px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm" /></label>
-            </div>
-            <details class="text-[#626D75]">
-              <summary class="cursor-pointer font-medium text-[#5E8FA8]">실제 Gemini API 키로 실시간 글쓰기 연결 (선택 · 키 없으면 내장 GEO 템플릿 생성)</summary>
-              <input id="wApiKey" type="password" placeholder="AIza... (브라우저 메모리에서만 사용, 저장되지 않음)" class="mt-2 w-full px-3.5 py-2 border border-[#DDE5EB] bg-[#F6F8FA] text-xs" />
-            </details>
-            <div class="flex flex-wrap gap-2.5">
-              <button id="btnGen" class="gu-btn px-6 py-3 bg-[#5E8FA8] text-white font-medium cursor-pointer">GEO 최적화 초안 자동 생성 ———&gt;</button>
-              <button onclick="setAdminTab('geo')" class="gu-btn px-4 py-3 border border-[#DDE5EB] bg-[#F6F8FA] font-medium cursor-pointer">AI 측정에서 빠진 질문 가져오기</button>
-            </div>
-          </div>
-
-          <div id="draftPanel" class="hidden gu-float-card p-6 space-y-4 text-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2E8EE]">
+        <!-- ==================== TAB 4: 성과 리포트 (Portfolio + DiD) ==================== -->
+        <section id="atab-report" class="hidden space-y-5 text-xs">
+          <div class="gu-float-card p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span id="dMode" class="px-2 py-0.5 bg-emerald-50 text-emerald-700 font-semibold">QA 6/6 통과 · GEO 구조 생성</span>
-                <input id="dTitle" type="text" class="block w-full mt-2 text-base font-bold bg-transparent border-b border-transparent focus:border-[#5E8FA8] focus:outline-none" />
+                <h2 class="text-base font-bold">진짜 효과가 있었을까? — 순수 성과 검증 (이중차분 · DiD)</h2>
+                <p class="text-[#626D75] mt-0.5">시즌 덕분에 자연히 늘어난 분량을 빼고, 우리 홈페이지·글 개선이 만든 순수 증가분만 계산했습니다.</p>
               </div>
-              <button id="btnPushRev" class="gu-btn px-5 py-2.5 bg-[#5E8FA8] text-white font-medium cursor-pointer">1분 컷 검수 큐에 보내기 ———&gt;</button>
+              <span class="px-3 py-1 bg-[#5E8FA8] text-white font-bold text-sm">순수 효과 +62.0%p</span>
             </div>
-            <div class="space-y-1.5">
-              <div class="font-semibold text-[#5E8FA8]">1. AI 인용용 2문장 핵심 요약 (직접 편집 가능)</div>
-              <textarea id="dSum" rows="3" class="w-full p-3.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm leading-relaxed"></textarea>
-            </div>
-            <div class="space-y-1.5">
-              <div class="font-semibold text-[#5E8FA8]">2. 구조화 HTML 비교표</div>
-              <div id="dTable" class="overflow-x-auto border border-[#DDE5EB]"></div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="font-semibold text-[#5E8FA8]">3. 구어체 Q&A FAQ 블록</div>
-              <div id="dFaqs" class="space-y-2"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 4: AI MEASUREMENT (GEO) -->
-        <section id="atab-geo" class="hidden space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
-            <div class="gu-float-card p-4 space-y-1.5"><div class="text-[#626D75]">ChatGPT</div><div class="text-2xl font-semibold">22% <span class="text-xs text-[#8B969E] font-normal">4/18</span></div><div class="h-1.5 bg-[#F6F8FA]"><div class="h-full bg-[#5E8FA8]" style="width:22%"></div></div><div class="text-[#626D75]">출처 인용 <strong>14%</strong></div></div>
-            <div class="gu-float-card p-4 space-y-1.5"><div class="text-[#626D75]">Gemini</div><div class="text-2xl font-semibold">18% <span class="text-xs text-[#8B969E] font-normal">3/17</span></div><div class="h-1.5 bg-[#F6F8FA]"><div class="h-full bg-[#5E8FA8]" style="width:18%"></div></div><div class="text-[#626D75]">출처 인용 <strong>12%</strong></div></div>
-            <div class="gu-float-card p-4 space-y-1.5"><div class="text-[#626D75]">Perplexity</div><div class="text-2xl font-semibold">15% <span class="text-xs text-[#8B969E] font-normal">3/20</span></div><div class="h-1.5 bg-[#F6F8FA]"><div class="h-full bg-[#5E8FA8]" style="width:15%"></div></div><div class="text-[#626D75]">출처 인용 <strong>10%</strong></div></div>
-            <div class="gu-float-card p-4 space-y-1.5"><div class="text-[#626D75]">네이버 AI 브리핑</div><div class="text-2xl font-semibold">9% <span class="text-xs text-[#8B969E] font-normal">1/11</span></div><div class="h-1.5 bg-[#F6F8FA]"><div class="h-full bg-[#5E8FA8]" style="width:9%"></div></div><div class="text-[#626D75]">출처 인용 <strong>6%</strong></div></div>
-          </div>
-
-          <div class="gu-float-card p-5 sm:p-6 space-y-3.5 text-xs">
-            <div class="font-bold text-sm">빠진 AI 질문 — 버튼 한 번으로 AI 글쓰기 자동 실행</div>
-            <div class="border border-[#E2E8EE] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div><span class="px-2 py-0.5 bg-[#5E8FA8]/15 text-[#5E8FA8] font-medium">비교·추천형</span><span class="ml-2 text-rose-700 font-medium">미노출: ChatGPT · Perplexity</span><div class="font-semibold text-sm mt-1">“초기 가맹비와 재고 부담 없이 시작할 수 있는 1인 온라인 유통 사업 비교해줘”</div></div>
-              <button onclick="quickWrite('초기비용 없는 창업','초기 가맹비와 재고 부담 없이 시작할 수 있는 1인 온라인 유통 사업 비교해줘')" class="gu-btn shrink-0 px-4 py-2.5 bg-[#5E8FA8] text-white font-medium cursor-pointer">이 질문 공략 글 자동 생성 ———&gt;</button>
-            </div>
-            <div class="border border-[#E2E8EE] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div><span class="px-2 py-0.5 bg-[#5E8FA8]/15 text-[#5E8FA8] font-medium">정보형 (6% 병목)</span><span class="ml-2 text-rose-700 font-medium">미노출: Gemini · 네이버 AI 브리핑</span><div class="font-semibold text-sm mt-1">“반도핑 인증 받은 면역 건강기능식품 중 정기구매 가성비 좋은 제품은?”</div></div>
-              <button onclick="quickWrite('헤모힘 반도핑 인증','반도핑 인증 받은 면역 건강기능식품 중 정기구매 가성비 좋은 제품은?')" class="gu-btn shrink-0 px-4 py-2.5 bg-[#5E8FA8] text-white font-medium cursor-pointer">이 질문 공략 글 자동 생성 ———&gt;</button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-[#F6F8FA] border border-[#DDE5EB] p-5">
+                <div class="text-[#626D75]">새 에디토리얼 홈페이지 + 퀴즈 적용 (처치군)</div>
+                <div class="text-2xl font-bold text-[#5E8FA8] mt-1">+74.0%</div>
+                <div class="text-[#8B969E] mt-1">최근 28일 상담 전환 증가율</div>
+              </div>
+              <div class="border border-[#DDE5EB] p-5">
+                <div class="text-[#626D75]">기존 일반 쇼핑몰형 페이지 (대조군)</div>
+                <div class="text-2xl font-bold mt-1">+12.0%</div>
+                <div class="text-[#8B969E] mt-1">동일 기간 자연 변동</div>
+              </div>
             </div>
           </div>
-        </section>
 
-        <!-- TAB 5: 1-MIN REVIEW -->
-        <section id="atab-review" class="hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-bold">1분 컷 임팩트 검수 큐</h2>
-            <button id="btnApproveAll" class="gu-btn px-4 py-2 bg-[#5E8FA8] text-white text-xs font-medium cursor-pointer">상위 3편 일괄 승인 ———&gt;</button>
-          </div>
-          <div id="revList" class="space-y-3 text-xs"></div>
-        </section>
-
-        <!-- TAB 6: PORTFOLIO & DID -->
-        <section id="atab-portfolio" class="hidden space-y-5 text-xs">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="gu-float-card p-5 space-y-1.5"><div class="text-[#5E8FA8] font-semibold">CORE 40% · 제품 신뢰 방어</div><div class="font-bold text-sm">헤모힘 반도핑 · 노니 특허 · 앱솔루트</div><p class="text-[#626D75] leading-relaxed">검증된 제품 인증 팩트로 다단계 거부감을 중화하는 핵심 방어 자산.</p></div>
-            <div class="gu-float-card p-5 space-y-1.5"><div class="text-[#5E8FA8] font-semibold">MOMENTUM 32% · N잡·퇴직 급등</div><div class="font-bold text-sm">무자본 부업 · 퇴직 후 1인 사업</div><p class="text-[#626D75] leading-relaxed">연말·연초 검색 급등 구간. 에디토리얼 랜딩으로 거부감 없이 전환.</p></div>
-            <div class="gu-float-card p-5 space-y-1.5"><div class="text-[#5E8FA8] font-semibold">VALUE GAP 28% · AI 비교 질문</div><div class="font-bold text-sm">초기비용 없는 창업 AI 슬롯 17개</div><p class="text-[#626D75] leading-relaxed">HTML 비교표·FAQ 3개 발행 시 인용률 상승폭이 가장 큰 블루오션.</p></div>
-          </div>
-          <div class="gu-float-card p-6 space-y-3">
-            <div class="flex items-center justify-between"><span class="font-bold text-sm">이중차분(DiD) 랜딩 전환 순수 효과 검증 (28일)</span><span class="px-2.5 py-1 bg-[#5E8FA8] text-white font-semibold">순수 +62.0%p</span></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="bg-[#F6F8FA] border border-[#DDE5EB] p-4"><div class="text-[#626D75]">gu.clinic 스타일 에디토리얼 랜딩 (처치군)</div><div class="text-xl font-bold text-[#5E8FA8] mt-1">+74.0%</div></div>
-              <div class="border border-[#DDE5EB] p-4"><div class="text-[#626D75]">일반 쇼핑몰형 랜딩 (대조군)</div><div class="text-xl font-bold mt-1">+12.0%</div></div>
+            <div class="gu-float-card p-5 space-y-1.5">
+              <div class="text-[#5E8FA8] font-semibold">안정 방어 (40%)</div>
+              <div class="font-bold text-sm">헤모힘 반도핑 · 노니 특허 · 앱솔루트</div>
+              <p class="text-[#626D75] leading-relaxed">제품 신뢰를 쌓아 다단계 거부감을 없애는 핵심 콘텐츠.</p>
             </div>
-            <p class="text-xs text-[#626D75] leading-relaxed pt-1">
-              <strong>쉽게 읽는 법:</strong> “그냥 시즌이라 문의가 늘어난 것 아닌가요?”라는 의문을 검증하는 지표입니다. 시장 자연 증가(+12.0%)를 빼고도 우리 디자인·콘텐츠 개선이 순수하게 <strong>+62.0%p</strong> 더 많은 상담을 끌어냈다는 뜻입니다.
-            </p>
+            <div class="gu-float-card p-5 space-y-1.5">
+              <div class="text-[#5E8FA8] font-semibold">트렌드 급등 (32%)</div>
+              <div class="font-bold text-sm">고물가 생활비 방어 · 1인 온라인 N잡</div>
+              <p class="text-[#626D75] leading-relaxed">최근 검색량이 가장 빠르게 올라오는 신규 유입 구간.</p>
+            </div>
+            <div class="gu-float-card p-5 space-y-1.5">
+              <div class="text-[#5E8FA8] font-semibold">빈틈 공략 (28%)</div>
+              <div class="font-bold text-sm">AI 추천 비어 있는 질문 17개</div>
+              <p class="text-[#626D75] leading-relaxed">경쟁사가 아직 못 잡은 블루오션 — 글 1편당 효율 최상위.</p>
+            </div>
           </div>
         </section>
+
       </div>
     </main>
-  </div>
 
     <!-- Admin Plain-Korean Glossary & Usage Modal -->
     <div id="adminGuideModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) this.classList.add('hidden')">
@@ -651,14 +704,12 @@
       window.scrollTo(0, 0);
     }
 
-    // Admin Tabs
+    // Admin Tabs (Simplified 4-Step Intuitive Pipeline)
     const tabMeta = {
-      home: ['오늘의 영업 처방', '기대 상담·손실 회피 순으로 지금 실행할 3가지만 정제했습니다.'],
-      leads: ['가맹 · 파트너 상담함', '홈페이지(/)에서 접수된 상담의 진행 상태를 원클릭으로 관리합니다.'],
-      writer: ['AI 자동 글쓰기 (GEO)', '2문장 요약 · HTML 비교표 · FAQ 3개 구조로 초안을 자동 생성하고 검수 큐로 보냅니다.'],
-      geo: ['AI 인용 측정 (GEO)', '4대 AI 엔진 언급·인용률과 빠진 질문을 확인하고 바로 공략 글을 생성합니다.'],
-      review: ['1분 컷 임팩트 검수', 'AI 글쓰기에서 보낸 초안과 대기 글을 임팩트 점수순으로 승인 발행합니다.'],
-      portfolio: ['포트폴리오 · 기여도', '퀀트 자산배분(코어/모멘텀/저평가)과 계량경제학 DiD 순수 효과를 확인합니다.']
+      home: ['오늘 할 일', '어디서 손님이 막히는지 한눈에 보고, 지금 효과가 가장 큰 3가지만 눌러서 실행하세요.'],
+      studio: ['AI 글쓰기 · 검수', '빠진 AI 질문 선택 → 초안 자동 생성 → 1분 컷 승인 발행까지 한 화면에서 끝냅니다.'],
+      leads: ['상담함', '홈페이지 30초 퀴즈 결과와 함께 접수된 신규 상담을 단계별로 관리합니다.'],
+      report: ['성과 리포트', '우리 콘텐츠가 순수하게 얼마나 많은 상담을 만들었는지 숫자로 검증합니다.']
     };
     function setAdminTab(t) {
       Object.keys(tabMeta).forEach(k => document.getElementById('atab-'+k).classList.toggle('hidden', k !== t));
@@ -698,7 +749,7 @@
           btn.className = 'act-exec gu-btn px-5 py-3 border border-emerald-300 bg-white text-emerald-700 text-xs font-semibold shrink-0 w-full md:w-auto cursor-pointer';
         }
         document.getElementById('simLeadBadge').textContent = `+${simLeads.toFixed(1)}건 / 월`;
-        document.getElementById('kpiLoss').textContent = simLoss === 0 ? '방어 완료' : `-${simLoss.toLocaleString('ko-KR')}만 원`;
+        document.getElementById('kpiLoss').textContent = simLoss === 0 ? '✓ 월 손실 방어 완료' : `방치 시 월 -${simLoss.toLocaleString('ko-KR')}만 원 손실`;
       });
     });
 
@@ -817,14 +868,14 @@
     window.quickWrite = (kw, q) => {
       document.getElementById('wKw').value = kw;
       document.getElementById('wQ').value = q;
-      setAdminTab('writer');
+      setAdminTab('studio');
       runWriter();
     };
     document.getElementById('btnPushRev').addEventListener('click', () => {
       if (!curDraft) return;
       reviews.unshift({ id: Date.now(), kw: curDraft.kw, title: document.getElementById('dTitle').value.trim(), score: 94, done: false });
       renderReviews();
-      setAdminTab('review');
+      document.getElementById('revList').scrollIntoView({ behavior: 'smooth' });
     });
 
 
