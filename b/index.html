@@ -1,0 +1,647 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웰니스 파트너십 [B안: 톤다운 스카이블루] — 홈페이지 & 어드민</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --taupe: #5E8FA8;
+      --taupe-deep: #49778F;
+      --ink: #161B1F;
+      --muted: #626D75;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    body {
+      background-color: #FFFFFF;
+      color: var(--ink);
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .gu-float-card {
+      background: #FFFFFF;
+      box-shadow: 0 14px 40px -14px rgba(26, 25, 24, 0.10);
+      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+    }
+    .gu-float-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px -16px rgba(26, 25, 24, 0.14);
+    }
+    .gu-photo-wrap img { transition: transform 500ms var(--ease); }
+    .gu-photo-wrap:hover img { transform: scale(1.03); }
+    .gu-tab-active { color: #161B1F; font-weight: 600; border-bottom: 2px solid #5E8FA8; }
+    .gu-btn { transition: transform 140ms var(--ease), opacity 150ms ease; }
+    .gu-btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body class="m-0 p-0 antialiased bg-white text-[#161B1F]">
+
+  <!-- ==================== FRONT HOMEPAGE ==================== -->
+  <div id="view-front">
+    <header class="fixed top-0 left-0 right-0 z-30 bg-white/75 backdrop-blur-md border-b border-black/[0.04]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10 h-16 flex items-center justify-between">
+        <a href="#top" class="grid grid-cols-2 gap-x-2 gap-y-0.5 leading-none text-sm font-medium tracking-tight text-[#161B1F]">
+          <span>애</span><span class="text-[#5E8FA8]">·</span>
+          <span class="text-[#5E8FA8]">·</span><span>터</span>
+        </a>
+        <div class="flex items-center gap-4 sm:gap-6 text-xs text-[#161B1F]">
+          <a href="../" class="px-2.5 py-1 border border-[#DDE5EB] text-[#626D75] hover:text-[#161B1F] transition-colors">A안(토프) 비교</a><button onclick="setView('admin')" class="hover:text-[#5E8FA8] transition-colors cursor-pointer font-medium">관리자 어드민</button>
+          <span class="text-black/20">|</span>
+          <span class="hidden sm:inline text-[#6F6A66]">🌐 Ko</span>
+          <a href="#consult" class="gu-btn px-3.5 py-1.5 bg-[#5E8FA8] text-white font-medium hover:bg-[#49778F]">상담 예약</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. FULL-BLEED EDITORIAL PHOTO HERO -->
+    <section id="top" class="relative min-h-[88vh] sm:min-h-[92vh] w-full flex items-center overflow-hidden bg-[#E4ECF1]">
+      <img src="../images/gu_hero.jpg" alt="미니멀 웰니스 스튜디오 에디토리얼" class="absolute inset-0 w-full h-full object-cover object-right" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#182630]/45 via-[#182630]/18 to-transparent"></div>
+      <div class="relative z-10 max-w-6xl w-full mx-auto px-6 sm:px-10 pt-20 pb-16">
+        <div class="max-w-lg space-y-5 text-white">
+          <p class="text-xs tracking-widest opacity-85">01 / 03</p>
+          <h1 class="text-3xl sm:text-5xl font-light tracking-tight leading-[1.28]">
+            가맹비 없이 만나는 ·<br />
+            <span class="font-medium">웰니스 파트너십 .</span>
+          </h1>
+          <p class="text-sm sm:text-base font-light opacity-90 leading-relaxed max-w-md">
+            초기 가맹비 0원, 재고 사입 0원. 검증된 제품력과 온라인 인바운드 구조로 나만의 1인 비즈니스를 시작하세요.
+          </p>
+          <div class="pt-3 flex flex-wrap items-center gap-3">
+            <a href="#plans" class="gu-btn px-6 py-3 bg-[#5E8FA8] text-white text-xs font-medium hover:bg-[#49778F]">맞춤 파트너 플랜 보기</a>
+            <a href="#consult" class="gu-btn px-6 py-3 bg-white/90 text-[#161B1F] text-xs font-medium hover:bg-white">1:1 로드맵 상담</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SIGNATURE TOP 3 -->
+    <section class="bg-white py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-3 relative overflow-hidden rounded-xl bg-[#5E8FA8] text-white p-7 flex flex-col justify-between min-h-[220px]">
+            <div class="relative z-10 space-y-1">
+              <div class="text-xs opacity-80">시그니처 라인업</div>
+              <div class="text-2xl font-bold tracking-tight">TOP 3</div>
+            </div>
+            <p class="relative z-10 text-xs opacity-85 leading-relaxed pt-8">정기구매 재주문율이 높아 파트너의 안정적인 월간 PV 기반이 되는 핵심 제품군</p>
+            <div class="pointer-events-none select-none absolute -right-3 -bottom-4 text-6xl font-bold opacity-10 leading-none grid grid-cols-2 gap-2">
+              <span>애</span><span>·</span><span>·</span><span>터</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="gu-float-card p-6 flex flex-col justify-between gap-6">
+              <div class="space-y-3">
+                <h3 class="text-lg font-bold tracking-tight">애터미 헤모힘</h3>
+                <p class="text-xs text-[#626D75] leading-relaxed">반도핑 인증을 획득한 면역기능 개별인정형 건강기능식품. 정기구매 비중이 가장 높은 시그니처 코어 라인.</p>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <span class="text-sm font-semibold text-[#5E8FA8] tabular-nums">76,500원부터</span>
+                <svg class="w-8 h-3 text-[#5E8FA8]" viewBox="0 0 36 12" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="0" y1="8" x2="34" y2="8" /><polyline points="28,3 34,8" /></svg>
+              </div>
+            </div>
+            <div class="gu-float-card p-6 flex flex-col justify-between gap-6">
+              <div class="space-y-3">
+                <h3 class="text-lg font-bold tracking-tight">앱솔루트 셀랙티브</h3>
+                <p class="text-xs text-[#626D75] leading-relaxed">안티에이징 특화 프레스티지 스킨케어 6종 세트. 뷰티 샵인샵 및 체험형 파트너 전환 1위 라인업.</p>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <span class="text-sm font-semibold text-[#5E8FA8] tabular-nums">198,000원부터</span>
+                <svg class="w-8 h-3 text-[#5E8FA8]" viewBox="0 0 36 12" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="0" y1="8" x2="34" y2="8" /><polyline points="28,3 34,8" /></svg>
+              </div>
+            </div>
+            <div class="gu-float-card p-6 flex flex-col justify-between gap-6">
+              <div class="space-y-3">
+                <h3 class="text-lg font-bold tracking-tight">유기농 발효 노니</h3>
+                <p class="text-xs text-[#626D75] leading-relaxed">2026 특허기술상 홍대용상 수상. 건강 관심층 첫 유입과 체험 샘플링에 최적화된 입문 라인.</p>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <span class="text-sm font-semibold text-[#5E8FA8] tabular-nums">47,800원부터</span>
+                <svg class="w-8 h-3 text-[#5E8FA8]" viewBox="0 0 36 12" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="0" y1="8" x2="34" y2="8" /><polyline points="28,3 34,8" /></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SITUATION-BASED PLANS -->
+    <section id="plans" class="bg-white py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-8">
+        <div class="space-y-2.5">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">상황별 맞춤 파트너십</h2>
+          <p class="text-sm text-[#5E8FA8] leading-relaxed">
+            상황별로 엄선하여 추천드리는 파트너 플랜,<br />
+            1대1 맞춤 로드맵으로 과하지 않게 나만의 비즈니스를 시작하세요.
+          </p>
+        </div>
+        <div class="flex items-center gap-6 sm:gap-8 border-b border-[#E2E8EE] overflow-x-auto whitespace-nowrap text-sm">
+          <button data-ptab="side" class="ptab gu-tab-active pb-3 cursor-pointer">직장인 무자본 N잡</button>
+          <button data-ptab="retire" class="ptab pb-3 text-[#7E8A94] hover:text-[#161B1F] cursor-pointer">퇴직 · 안정 노후형</button>
+          <button data-ptab="shop" class="ptab pb-3 text-[#7E8A94] hover:text-[#161B1F] cursor-pointer">뷰티 · 샵인샵 결합</button>
+          <button data-ptab="global" class="ptab pb-3 text-[#7E8A94] hover:text-[#161B1F] cursor-pointer">글로벌 온라인 셀러</button>
+        </div>
+        <div id="planGrid" class="grid grid-cols-1 md:grid-cols-2 gap-7 pt-4"></div>
+        <div class="pt-4">
+          <a href="#consult" class="gu-btn inline-block px-8 py-3 bg-[#5E8FA8] text-white text-xs font-medium hover:bg-[#49778F]">전체 로드맵 상담받기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3-COLUMN VERTICAL EDITORIAL PHOTO GRID -->
+    <section class="bg-white py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-10">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">숨겨진 나만의 비즈니스를 찾는 시간</h2>
+          <p class="text-sm text-[#626D75]">과장된 홍보 대신 검증된 제품과 조용한 신뢰로 이어지는 3가지 영역</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <a href="#consult" class="gu-photo-wrap group block space-y-3">
+            <div class="aspect-[3/4] overflow-hidden bg-[#EDF2F6]"><img src="../images/gu_grid_1.jpg" alt="면역 웰니스 라인업" class="w-full h-full object-cover" /></div>
+            <div class="flex items-center gap-1.5 text-sm font-medium"><span>헤모힘 · 웰니스 케어</span><span class="text-[#5E8FA8]">↗</span></div>
+          </a>
+          <a href="#consult" class="gu-photo-wrap group block space-y-3">
+            <div class="aspect-[3/4] overflow-hidden bg-[#EDF2F6]"><img src="../images/gu_grid_2.jpg" alt="프리미엄 안티에이징 스킨케어" class="w-full h-full object-cover" /></div>
+            <div class="flex items-center gap-1.5 text-sm font-medium"><span>앱솔루트 · 안티에이징</span><span class="text-[#5E8FA8]">↗</span></div>
+          </a>
+          <a href="#consult" class="gu-photo-wrap group block space-y-3">
+            <div class="aspect-[3/4] overflow-hidden bg-[#EDF2F6]"><img src="../images/gu_grid_3.jpg" alt="프라이빗 1:1 파트너 상담 라운지" class="w-full h-full object-cover" /></div>
+            <div class="flex items-center gap-1.5 text-sm font-medium"><span>1:1 프라이빗 파트너 상담</span><span class="text-[#5E8FA8]">↗</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 3-FIELD CONSULTATION SECTION -->
+    <section id="consult" class="bg-[#F6F8FA] border-t border-[#E2E8EE] py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+        <div class="md:col-span-5 space-y-3">
+          <h2 class="text-2xl font-bold tracking-tight">1:1 파트너십 상담 예약</h2>
+          <p class="text-sm text-[#626D75] leading-relaxed">가입을 강요하는 영업 전화를 하지 않습니다. 현재 상황에 맞는 PDF 로드맵과 투명한 PV·수당 공지 기준만 안내합니다.</p>
+        </div>
+        <form id="consultForm" class="md:col-span-7 bg-white p-7 sm:p-9 gu-float-card space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block space-y-1.5"><span class="font-medium">성함 *</span><input id="cName" type="text" placeholder="홍길동" required class="w-full px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm focus:outline-none focus:border-[#5E8FA8]" /></label>
+            <label class="block space-y-1.5"><span class="font-medium">연락처 *</span><input id="cPhone" type="tel" placeholder="010-0000-0000" required class="w-full px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm focus:outline-none focus:border-[#5E8FA8]" /></label>
+          </div>
+          <label class="block space-y-1.5"><span class="font-medium">현재 상황 (선택)</span><input id="cCtx" type="text" placeholder="예: 직장인 N잡 / 퇴직 준비 / 피부관리실 운영" class="w-full px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm focus:outline-none focus:border-[#5E8FA8]" /></label>
+          <div id="cDone" class="hidden p-3.5 bg-[#F6F8FA] border border-[#5E8FA8] text-xs flex items-center justify-between gap-2">
+            <span>상담이 접수되었습니다. 어드민 상담함에도 실시간 반영되었습니다.</span>
+            <button type="button" onclick="setView('admin'); setAdminTab('leads');" class="text-[#5E8FA8] font-semibold underline cursor-pointer">어드민 상담함 확인 →</button>
+          </div>
+          <button type="submit" class="gu-btn px-8 py-3.5 bg-[#5E8FA8] text-white font-medium hover:bg-[#49778F] cursor-pointer">맞춤 로드맵 받아보기</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Floating Warm-Taupe Pill Dock -->
+    <div class="fixed right-4 bottom-5 z-20 hidden sm:flex flex-col items-center gap-3.5 py-4 px-2.5 rounded-full bg-[#5E8FA8] text-white shadow-lg text-[11px]">
+      <a href="#consult" class="flex flex-col items-center gap-0.5 opacity-95 hover:opacity-100"><span class="font-bold text-xs">TALK</span><span>카톡 상담</span></a>
+      <div class="w-5 h-px bg-white/25"></div>
+      <button onclick="setView('admin')" class="flex flex-col items-center gap-0.5 opacity-95 hover:opacity-100 cursor-pointer"><span class="font-bold text-xs">ADM</span><span>어드민</span></button>
+      <div class="w-5 h-px bg-white/25"></div>
+      <a href="#top" class="font-bold text-xs opacity-90 hover:opacity-100">↑</a>
+    </div>
+  </div>
+
+  <!-- ==================== FULL INTERACTIVE ADMIN (/admin) ==================== -->
+  <div id="view-admin" class="hidden min-h-screen flex flex-col lg:flex-row bg-[#F6F8FA]">
+    <aside class="lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-[#E2E8EE] flex flex-col shrink-0">
+      <div class="px-5 py-4 border-b border-[#E2E8EE] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="grid grid-cols-2 gap-x-1.5 leading-none text-xs font-semibold pr-3 border-r border-[#E2E8EE] shrink-0">
+            <span>애</span><span class="text-[#5E8FA8]">·</span>
+            <span class="text-[#5E8FA8]">·</span><span>터</span>
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-sm truncate">웰니스 파트너십 본부</div>
+            <div class="text-xs text-[#626D75] truncate">Decision-First 어드민</div>
+          </div>
+        </div>
+        <button onclick="setView('front')" class="lg:hidden px-3 py-1.5 border border-[#DDE5EB] bg-[#F6F8FA] text-xs font-medium cursor-pointer shrink-0">홈페이지</button>
+      </div>
+
+      <nav class="hidden lg:block p-4 space-y-5 flex-1 text-sm">
+        <div>
+          <div class="px-2.5 mb-2 text-[11px] font-semibold text-[#8B969E]">의사결정 (Decision)</div>
+          <button data-atab="home" class="s-btn w-full text-left px-3 py-2.5 flex justify-between items-center cursor-pointer"><span>오늘의 영업 처방</span><span class="px-2 py-0.5 text-xs bg-[#5E8FA8] text-white">TOP 3</span></button>
+          <button data-atab="portfolio" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>포트폴리오 · 기여도</span><span class="text-xs text-[#8B969E]">퀀트/계량</span></button>
+        </div>
+        <div>
+          <div class="px-2.5 mb-2 text-[11px] font-semibold text-[#8B969E]">실행 큐 (Action)</div>
+          <button data-atab="leads" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>상담함</span><span id="sideLeadCnt" class="px-2 py-0.5 text-xs bg-[#5E8FA8]/15 text-[#5E8FA8]">2</span></button>
+          <button data-atab="writer" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>AI 자동 글쓰기</span><span class="text-xs text-[#5E8FA8] font-medium">GEO</span></button>
+          <button data-atab="geo" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>AI 인용 측정</span><span class="text-xs text-[#8B969E]">14%</span></button>
+          <button data-atab="review" class="s-btn w-full text-left px-3 py-2 flex justify-between items-center text-[#626D75] cursor-pointer"><span>1분 컷 검수</span><span id="sideRevCnt" class="px-2 py-0.5 text-xs bg-[#5E8FA8]/15 text-[#5E8FA8]">3</span></button>
+        </div>
+        <div class="pt-4 border-t border-[#E2E8EE]">
+          <button onclick="setView('front')" class="gu-btn w-full py-2 border border-[#DDE5EB] bg-[#F6F8FA] text-xs font-medium cursor-pointer">홈페이지 보기 (/)</button>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 min-w-0">
+      <div class="bg-[#EDF2F6] border-b border-[#DDE5EB] px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex flex-wrap items-end justify-between gap-3 pb-5">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-light"><strong id="admTitle" class="font-semibold">오늘의 영업 처방</strong> <span class="text-[#5E8FA8]">.</span></h1>
+              <p id="admSub" class="text-xs sm:text-sm text-[#626D75] mt-1">기대 상담·손실 회피 순으로 지금 실행할 3가지만 정제했습니다.</p>
+            </div>
+            <div class="text-xs bg-white px-4 py-2 gu-float-card whitespace-nowrap">
+              예상 추가 상담 <strong id="simLeadBadge" class="ml-1.5 text-[#5E8FA8]">+0.0건 / 월</strong>
+            </div>
+          </div>
+          <div class="flex gap-5 sm:gap-7 text-xs overflow-x-auto whitespace-nowrap">
+            <button data-atab="home" class="t-btn pb-3 cursor-pointer">오늘의 처방</button>
+            <button data-atab="leads" class="t-btn pb-3 cursor-pointer">상담함 (<span id="topLeadCnt">2</span>)</button>
+            <button data-atab="writer" class="t-btn pb-3 cursor-pointer">AI 자동 글쓰기</button>
+            <button data-atab="geo" class="t-btn pb-3 cursor-pointer">AI 측정 (GEO)</button>
+            <button data-atab="review" class="t-btn pb-3 cursor-pointer">1분 컷 검수 (<span id="topRevCnt">3</span>)</button>
+            <button data-atab="portfolio" class="t-btn pb-3 cursor-pointer">포트폴리오 · 기여도</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 lg:px-10 py-6 sm:py-8 max-w-5xl mx-auto space-y-6">
+        <!-- TAB 1: HOME -->
+        <section id="atab-home" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="gu-float-card p-5 min-w-0">
+              <div class="flex justify-between gap-2 text-xs text-[#626D75]"><span>이번 달 상담 신청</span><span class="text-[#5E8FA8] font-medium">2.80%</span></div>
+              <div id="kpiLeads" class="text-2xl font-semibold mt-2 tabular-nums">18건</div>
+              <div class="text-xs text-[#8B969E] mt-1.5">로드맵 폼 · 카톡 · AI상담</div>
+            </div>
+            <div class="gu-float-card p-5 min-w-0">
+              <div class="flex justify-between gap-2 text-xs text-[#626D75]"><span>검색 · AI 유입</span><span class="text-emerald-700 font-medium">+62%p</span></div>
+              <div class="text-2xl font-semibold mt-2 tabular-nums">642회</div>
+              <div class="text-xs text-[#8B969E] mt-1.5">네이버 260 · 구글 240 · AI 42</div>
+            </div>
+            <div class="gu-float-card p-5 min-w-0">
+              <div class="flex justify-between gap-2 text-xs text-[#626D75]"><span>AI 추천 점유 (GEO)</span><span class="text-[#5E8FA8] font-medium">브랜드 100%</span></div>
+              <div class="text-2xl font-semibold mt-2 tabular-nums">14% <span class="text-xs text-rose-700 font-normal">부업 6%</span></div>
+              <div class="text-xs text-[#8B969E] mt-1.5">경쟁사 점유 AI 슬롯 17개</div>
+            </div>
+            <div class="bg-[#5E8FA8] text-white p-5 shadow-md min-w-0">
+              <div class="flex justify-between gap-2 text-xs text-white/80"><span>놓치고 있는 기회비용</span><span>손실 회피</span></div>
+              <div id="kpiLoss" class="text-2xl font-semibold mt-2 tabular-nums whitespace-nowrap">-2,055만 원</div>
+              <div class="text-xs text-white/80 mt-1.5">검수 지연 · AI 질문 공백 환산</div>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="act-row gu-float-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4" data-leads="3.6" data-loss="950">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 text-xs"><span class="px-2 py-0.5 bg-[#5E8FA8] text-white font-medium">1순위 · 손실 방지</span><span class="font-semibold">임팩트 94점</span><span class="text-[#8B969E]">계량경제학: 전환 탄력성 1위</span></div>
+                <div class="font-semibold text-base">‘무자본 부업 현실 · 초기비용 0원 구조’ 검수 대기 상위 3편 1분 컷 승인</div>
+                <div class="text-xs text-[#5E8FA8] font-semibold">월 유입 +95회 · 상담 +3.6건 (기회비용 950만 원 방어 · 노이즈 94건 제외)</div>
+              </div>
+              <button class="act-exec gu-btn px-5 py-3 bg-[#5E8FA8] text-white text-xs font-medium shrink-0 w-full md:w-auto cursor-pointer">상위 3편 바로 승인 ———&gt;</button>
+            </div>
+            <div class="act-row gu-float-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4" data-leads="2.4" data-loss="630">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 text-xs"><span class="px-2 py-0.5 bg-[#5E8FA8]/15 text-[#5E8FA8] font-medium">2순위 · 거시 선행</span><span class="font-semibold">임팩트 87점</span><span class="text-[#8B969E]">거시 시계열: 연말 퇴직·N잡 D-19</span></div>
+                <div class="font-semibold text-base">‘재고 없는 1인 웰니스 부업 · 헤모힘 정기구매 구조’ 선행 글감 발행</div>
+                <div class="text-xs text-[#5E8FA8] font-semibold">월 유입 +72회 · 상담 +2.4건 (기회비용 630만 원 방어)</div>
+              </div>
+              <button class="act-exec gu-btn px-5 py-3 bg-[#5E8FA8] text-white text-xs font-medium shrink-0 w-full md:w-auto cursor-pointer">선행 글감 예약 ———&gt;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LEADS INBOX -->
+        <section id="atab-leads" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">실시간 상담 접수함</h2>
+            <button onclick="setView('front'); location.hash='#consult';" class="gu-btn px-4 py-2 bg-[#5E8FA8] text-white text-xs font-medium cursor-pointer">홈페이지 상담 폼 테스트 ———&gt;</button>
+          </div>
+          <div id="leadsList" class="space-y-3 text-xs"></div>
+        </section>
+
+        <!-- TAB 3: AI AUTO WRITER (INTERACTIVE + OPTIONAL REAL GEMINI CALL) -->
+        <section id="atab-writer" class="hidden space-y-5">
+          <div class="gu-float-card p-6 space-y-4 text-xs">
+            <div>
+              <h2 class="text-base font-bold">AI 검색(GEO) 인용 최적화 자동 글쓰기</h2>
+              <p class="text-[#626D75] mt-0.5">2문장 핵심 요약 + HTML 비교표 + 구어체 FAQ 3개 구조로 초안을 생성하고, 본문을 직접 편집해 검수 큐로 보낼 수 있습니다.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <label class="block space-y-1"><span class="font-medium">타깃 키워드 *</span><input id="wKw" type="text" value="초기비용 없는 창업" class="w-full px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm" /></label>
+              <label class="block space-y-1"><span class="font-medium">공략할 AI 질문 (선택)</span><input id="wQ" type="text" placeholder="예: 초기 가맹비 없이 시작할 수 있는 1인 유통 사업 비교해줘" class="w-full px-3.5 py-2.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm" /></label>
+            </div>
+            <details class="text-[#626D75]">
+              <summary class="cursor-pointer font-medium text-[#5E8FA8]">실제 Gemini API 키로 실시간 글쓰기 연결 (선택 · 키 없으면 내장 GEO 템플릿 생성)</summary>
+              <input id="wApiKey" type="password" placeholder="AIza... (브라우저 메모리에서만 사용, 저장되지 않음)" class="mt-2 w-full px-3.5 py-2 border border-[#DDE5EB] bg-[#F6F8FA] text-xs" />
+            </details>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="btnGen" class="gu-btn px-6 py-3 bg-[#5E8FA8] text-white font-medium cursor-pointer">GEO 최적화 초안 자동 생성 ———&gt;</button>
+              <button onclick="setAdminTab('geo')" class="gu-btn px-4 py-3 border border-[#DDE5EB] bg-[#F6F8FA] font-medium cursor-pointer">AI 측정에서 빠진 질문 가져오기</button>
+            </div>
+          </div>
+
+          <div id="draftPanel" class="hidden gu-float-card p-6 space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2E8EE]">
+              <div>
+                <span id="dMode" class="px-2 py-0.5 bg-emerald-50 text-emerald-700 font-semibold">QA 6/6 통과 · GEO 구조 생성</span>
+                <input id="dTitle" type="text" class="block w-full mt-2 text-base font-bold bg-transparent border-b border-transparent focus:border-[#5E8FA8] focus:outline-none" />
+              </div>
+              <button id="btnPushRev" class="gu-btn px-5 py-2.5 bg-[#5E8FA8] text-white font-medium cursor-pointer">1분 컷 검수 큐에 보내기 ———&gt;</button>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold text-[#5E8FA8]">1. AI 인용용 2문장 핵심 요약 (직접 편집 가능)</div>
+              <textarea id="dSum" rows="3" class="w-full p-3.5 border border-[#DDE5EB] bg-[#F6F8FA] text-sm leading-relaxed"></textarea>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold text-[#5E8FA8]">2. 구조화 HTML 비교표</div>
+              <div id="dTable" class="overflow-x-auto border border-[#DDE5EB]"></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold text-[#5E8FA8]">3. 구어체 Q&A FAQ 블록</div>
+              <div id="dFaqs" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: AI MEASUREMENT (GEO) -->
+        <section id="atab-geo" class="hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+            <div class="gu-float-card p-4 space-y-1.5"><div class="text-[#626D75]">ChatGPT</div><div class="text-2xl font-semibold">22% <span class="text-xs text-[#8B969E] font-normal">4/18</span></div><div class="h-1.5 bg-[#F6F8FA]"><div class="h-full bg-[#5E8FA8]" style="width:22%"></div></div><div class="text-[#626D75]">출처 인용 <strong>14%</strong></div></div>
+            <div class="gu-float-card p-4 space-y-1.5"><div class="text-[#626D75]">Gemini</div><div class="text-2xl font-semibold">18% <span class="text-xs text-[#8B969E] font-normal">3/17</span></div><div class="h-1.5 bg-[#F6F8FA]"><div class="h-full bg-[#5E8FA8]" style="width:18%"></div></div><div class="text-[#626D75]">출처 인용 <strong>12%</strong></div></div>
+            <div class="gu-float-card p-4 space-y-1.5"><div class="text-[#626D75]">Perplexity</div><div class="text-2xl font-semibold">15% <span class="text-xs text-[#8B969E] font-normal">3/20</span></div><div class="h-1.5 bg-[#F6F8FA]"><div class="h-full bg-[#5E8FA8]" style="width:15%"></div></div><div class="text-[#626D75]">출처 인용 <strong>10%</strong></div></div>
+            <div class="gu-float-card p-4 space-y-1.5"><div class="text-[#626D75]">네이버 AI 브리핑</div><div class="text-2xl font-semibold">9% <span class="text-xs text-[#8B969E] font-normal">1/11</span></div><div class="h-1.5 bg-[#F6F8FA]"><div class="h-full bg-[#5E8FA8]" style="width:9%"></div></div><div class="text-[#626D75]">출처 인용 <strong>6%</strong></div></div>
+          </div>
+
+          <div class="gu-float-card p-5 sm:p-6 space-y-3.5 text-xs">
+            <div class="font-bold text-sm">빠진 AI 질문 — 버튼 한 번으로 AI 글쓰기 자동 실행</div>
+            <div class="border border-[#E2E8EE] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div><span class="px-2 py-0.5 bg-[#5E8FA8]/15 text-[#5E8FA8] font-medium">비교·추천형</span><span class="ml-2 text-rose-700 font-medium">미노출: ChatGPT · Perplexity</span><div class="font-semibold text-sm mt-1">“초기 가맹비와 재고 부담 없이 시작할 수 있는 1인 온라인 유통 사업 비교해줘”</div></div>
+              <button onclick="quickWrite('초기비용 없는 창업','초기 가맹비와 재고 부담 없이 시작할 수 있는 1인 온라인 유통 사업 비교해줘')" class="gu-btn shrink-0 px-4 py-2.5 bg-[#5E8FA8] text-white font-medium cursor-pointer">이 질문 공략 글 자동 생성 ———&gt;</button>
+            </div>
+            <div class="border border-[#E2E8EE] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div><span class="px-2 py-0.5 bg-[#5E8FA8]/15 text-[#5E8FA8] font-medium">정보형 (6% 병목)</span><span class="ml-2 text-rose-700 font-medium">미노출: Gemini · 네이버 AI 브리핑</span><div class="font-semibold text-sm mt-1">“반도핑 인증 받은 면역 건강기능식품 중 정기구매 가성비 좋은 제품은?”</div></div>
+              <button onclick="quickWrite('헤모힘 반도핑 인증','반도핑 인증 받은 면역 건강기능식품 중 정기구매 가성비 좋은 제품은?')" class="gu-btn shrink-0 px-4 py-2.5 bg-[#5E8FA8] text-white font-medium cursor-pointer">이 질문 공략 글 자동 생성 ———&gt;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: 1-MIN REVIEW -->
+        <section id="atab-review" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">1분 컷 임팩트 검수 큐</h2>
+            <button id="btnApproveAll" class="gu-btn px-4 py-2 bg-[#5E8FA8] text-white text-xs font-medium cursor-pointer">상위 3편 일괄 승인 ———&gt;</button>
+          </div>
+          <div id="revList" class="space-y-3 text-xs"></div>
+        </section>
+
+        <!-- TAB 6: PORTFOLIO & DID -->
+        <section id="atab-portfolio" class="hidden space-y-5 text-xs">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="gu-float-card p-5 space-y-1.5"><div class="text-[#5E8FA8] font-semibold">CORE 40% · 제품 신뢰 방어</div><div class="font-bold text-sm">헤모힘 반도핑 · 노니 특허 · 앱솔루트</div><p class="text-[#626D75] leading-relaxed">검증된 제품 인증 팩트로 다단계 거부감을 중화하는 핵심 방어 자산.</p></div>
+            <div class="gu-float-card p-5 space-y-1.5"><div class="text-[#5E8FA8] font-semibold">MOMENTUM 32% · N잡·퇴직 급등</div><div class="font-bold text-sm">무자본 부업 · 퇴직 후 1인 사업</div><p class="text-[#626D75] leading-relaxed">연말·연초 검색 급등 구간. 에디토리얼 랜딩으로 거부감 없이 전환.</p></div>
+            <div class="gu-float-card p-5 space-y-1.5"><div class="text-[#5E8FA8] font-semibold">VALUE GAP 28% · AI 비교 질문</div><div class="font-bold text-sm">초기비용 없는 창업 AI 슬롯 17개</div><p class="text-[#626D75] leading-relaxed">HTML 비교표·FAQ 3개 발행 시 인용률 상승폭이 가장 큰 블루오션.</p></div>
+          </div>
+          <div class="gu-float-card p-6 space-y-3">
+            <div class="flex items-center justify-between"><span class="font-bold text-sm">이중차분(DiD) 랜딩 전환 순수 효과 검증 (28일)</span><span class="px-2.5 py-1 bg-[#5E8FA8] text-white font-semibold">순수 +62.0%p</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-[#F6F8FA] border border-[#DDE5EB] p-4"><div class="text-[#626D75]">gu.clinic 스타일 에디토리얼 랜딩 (처치군)</div><div class="text-xl font-bold text-[#5E8FA8] mt-1">+74.0%</div></div>
+              <div class="border border-[#DDE5EB] p-4"><div class="text-[#626D75]">일반 쇼핑몰형 랜딩 (대조군)</div><div class="text-xl font-bold mt-1">+12.0%</div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Front Plans
+    const plans = {
+      side: [
+        { tag: '추천', title: '퇴근 후 1시간 · 인바운드 N잡 플랜', desc: '지인 영업 없이 검색과 AI 답변 유입만으로 소비자와 예비 파트너를 자연스럽게 연결하는 1인 온라인 구조입니다.', accent: '0원', price: '초기 가맹비 · 재고 사입' },
+        { tag: '신규', title: '정기구매 생활비 PV 전환 로드맵', desc: '매달 소비하는 생필품과 반도핑 인증 헤모힘을 멤버십 PV로 전환하는 현실적인 첫 단계를 설계합니다.', accent: '30,000원', price: '무료배송 기준 부터' }
+      ],
+      retire: [
+        { tag: '인기', title: '퇴직금 지키는 무점포 1인 웰니스', desc: '임대료와 인건비 고정 지출 없이 CCM 4회 연속 인증 제품군으로 안정적인 정기구매 고객층을 만듭니다.', accent: '0원', price: '점포 임대료 · 인테리어' },
+        { tag: '안심', title: '공식 수당 공지 기반 투명 온보딩', desc: '과장된 수익 광고 대신 공정위 평균 후원수당 공지 기준의 단계별 성장 계획을 1대1로 안내합니다.', accent: '무료', price: '1:1 맞춤 로드맵 제공' }
+      ],
+      shop: [
+        { tag: '추천', title: '피부관리실 · 헤어숍 샵인샵 결합', desc: '앱솔루트 셀랙티브·더페임·루트바이탈 라인을 기존 매장 고객 홈케어와 자연스럽게 연결합니다.', accent: '0원', price: '초기 사입 부담 없이' },
+        { tag: '신규', title: '체험형 웰니스 샘플링 키트', desc: '헤모힘·유기농 발효 노니 체험과 1대1 섭취 가이드를 매장 내 부가 수익 모델로 결합합니다.', accent: '24,000PV', price: '입문 라인업 부터' }
+      ],
+      global: [
+        { tag: '글로벌', title: '원서버 해외 20여 개국 파트너 확장', desc: '해외 물류와 CS를 본사가 전담하는 원서버 시스템으로 K-뷰티·K-웰니스 해외 회원을 연결합니다.', accent: '원서버', price: '해외 물류 본사 전담' },
+        { tag: '신규', title: '다국어 AI 검색(GEO) 유입 세팅', desc: '한국어·영어·일본어 AI 검색 질문에 맞춘 구조화 콘텐츠로 해외 파트너 문의를 받습니다.', accent: 'KO·EN·JA', price: '멀티 타깃 자동화' }
+      ]
+    };
+    function renderPlans(k) {
+      document.getElementById('planGrid').innerHTML = plans[k].map(p => `
+        <div class="relative pt-3">
+          <span class="absolute top-0 left-5 z-10 px-3 py-1 bg-[#5E8FA8] text-white text-xs font-medium">${p.tag}</span>
+          <div class="gu-float-card p-7 pt-8 space-y-4">
+            <h3 class="text-lg font-bold tracking-tight">${p.title}</h3>
+            <p class="text-xs sm:text-sm text-[#626D75] leading-relaxed">${p.desc}</p>
+            <div class="pt-2 flex items-baseline gap-2">
+              <span class="text-lg font-bold text-[#5E8FA8]">${p.accent}</span>
+              <span class="text-sm font-semibold text-[#161B1F]">${p.price}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderPlans('side');
+    document.querySelectorAll('.ptab').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.ptab').forEach(x => { x.classList.remove('gu-tab-active'); x.classList.add('text-[#7E8A94]'); });
+      b.classList.add('gu-tab-active'); b.classList.remove('text-[#7E8A94]');
+      renderPlans(b.dataset.ptab);
+    }));
+
+    // View Switching
+    function setView(v) {
+      document.getElementById('view-front').classList.toggle('hidden', v === 'admin');
+      document.getElementById('view-admin').classList.toggle('hidden', v !== 'admin');
+      window.scrollTo(0, 0);
+    }
+
+    // Admin Tabs
+    const tabMeta = {
+      home: ['오늘의 영업 처방', '기대 상담·손실 회피 순으로 지금 실행할 3가지만 정제했습니다.'],
+      leads: ['가맹 · 파트너 상담함', '홈페이지(/)에서 접수된 상담의 진행 상태를 원클릭으로 관리합니다.'],
+      writer: ['AI 자동 글쓰기 (GEO)', '2문장 요약 · HTML 비교표 · FAQ 3개 구조로 초안을 자동 생성하고 검수 큐로 보냅니다.'],
+      geo: ['AI 인용 측정 (GEO)', '4대 AI 엔진 언급·인용률과 빠진 질문을 확인하고 바로 공략 글을 생성합니다.'],
+      review: ['1분 컷 임팩트 검수', 'AI 글쓰기에서 보낸 초안과 대기 글을 임팩트 점수순으로 승인 발행합니다.'],
+      portfolio: ['포트폴리오 · 기여도', '퀀트 자산배분(코어/모멘텀/저평가)과 계량경제학 DiD 순수 효과를 확인합니다.']
+    };
+    function setAdminTab(t) {
+      Object.keys(tabMeta).forEach(k => document.getElementById('atab-'+k).classList.toggle('hidden', k !== t));
+      document.getElementById('admTitle').textContent = tabMeta[t][0];
+      document.getElementById('admSub').textContent = tabMeta[t][1];
+      document.querySelectorAll('.t-btn').forEach(b => {
+        const on = b.dataset.atab === t;
+        b.classList.toggle('gu-tab-active', on);
+        b.classList.toggle('text-[#626D75]', !on);
+      });
+      document.querySelectorAll('.s-btn').forEach(b => {
+        const on = b.dataset.atab === t;
+        b.classList.toggle('bg-[#F6F8FA]', on);
+        b.classList.toggle('border-l-2', on);
+        b.classList.toggle('border-[#5E8FA8]', on);
+        b.classList.toggle('font-semibold', on);
+        b.classList.toggle('text-[#626D75]', !on);
+      });
+    }
+    document.querySelectorAll('[data-atab]').forEach(b => b.addEventListener('click', () => setAdminTab(b.dataset.atab)));
+    setAdminTab('home');
+
+    // Home TOP 3 Interactive Simulation
+    let simLeads = 0, simLoss = 2055;
+    document.querySelectorAll('.act-exec').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.act-row');
+        const l = Number(row.dataset.leads), ls = Number(row.dataset.loss);
+        if (row.dataset.done === '1') {
+          row.dataset.done = '0'; simLeads -= l; simLoss += ls;
+          btn.textContent = btn.dataset.orig;
+          btn.className = 'act-exec gu-btn px-5 py-3 bg-[#5E8FA8] text-white text-xs font-medium shrink-0 w-full md:w-auto cursor-pointer';
+        } else {
+          if (!btn.dataset.orig) btn.dataset.orig = btn.textContent;
+          row.dataset.done = '1'; simLeads += l; simLoss = Math.max(0, simLoss - ls);
+          btn.textContent = '✓ 실행 예약됨 (취소)';
+          btn.className = 'act-exec gu-btn px-5 py-3 border border-emerald-300 bg-white text-emerald-700 text-xs font-semibold shrink-0 w-full md:w-auto cursor-pointer';
+        }
+        document.getElementById('simLeadBadge').textContent = `+${simLeads.toFixed(1)}건 / 월`;
+        document.getElementById('kpiLoss').textContent = simLoss === 0 ? '방어 완료' : `-${simLoss.toLocaleString('ko-KR')}만 원`;
+      });
+    });
+
+    // Live Leads State
+    const leads = [
+      { id: 1, name: '김서연 (예시)', phone: '010-0000-0001', ctx: '직장인 N잡', status: '신규' },
+      { id: 2, name: '박준호 (예시)', phone: '010-0000-0002', ctx: '퇴직 준비', status: '연락 완료' }
+    ];
+    function renderLeads() {
+      document.getElementById('sideLeadCnt').textContent = leads.length;
+      document.getElementById('topLeadCnt').textContent = leads.length;
+      document.getElementById('kpiLeads').textContent = `${16 + leads.length}건`;
+      document.getElementById('leadsList').innerHTML = leads.map(l => `
+        <div class="gu-float-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 ${l.status==='계약 진행'?'bg-emerald-100 text-emerald-800':l.status==='신규'?'bg-[#5E8FA8] text-white':'bg-[#F6F8FA] border border-[#DDE5EB]'} font-medium">${l.status}</span>
+            <strong class="ml-2 text-sm">${l.name}</strong> <span class="text-[#626D75]">${l.phone} · ${l.ctx}</span>
+          </div>
+          <div class="flex gap-1.5">
+            ${['신규','연락 완료','계약 진행'].map(st => `<button onclick="setLeadSt(${l.id},'${st}')" class="gu-btn px-3 py-1.5 cursor-pointer ${l.status===st?'bg-[#5E8FA8] text-white font-semibold':'border border-[#DDE5EB] text-[#626D75]'}">${st}</button>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+    window.setLeadSt = (id, st) => { const x = leads.find(a => a.id === id); if (x) x.status = st; renderLeads(); };
+    renderLeads();
+
+    document.getElementById('consultForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      leads.unshift({ id: Date.now(), name: document.getElementById('cName').value.trim(), phone: document.getElementById('cPhone').value.trim(), ctx: document.getElementById('cCtx').value.trim() || '파트너십 문의', status: '신규' });
+      renderLeads();
+      document.getElementById('cDone').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Review Queue State
+    const reviews = [
+      { id: 101, kw: '초기비용 없는 창업', title: '초기 가맹비 0원·재고 0원, 무점포 웰니스 파트너십 실제 운영 구조 정리', score: 95, done: false },
+      { id: 102, kw: '헤모힘 반도핑 인증', title: '반도핑 인증 헤모힘 정기구매 가격·PV 구조와 소비자 혜택 비교', score: 91, done: false },
+      { id: 103, kw: '피부관리실 샵인샵', title: '피부관리실 사입 부담 없는 샵인샵, 앱솔루트·더페임 체험 세팅 가이드', score: 88, done: false }
+    ];
+    function renderReviews() {
+      const pending = reviews.filter(r => !r.done).length;
+      document.getElementById('sideRevCnt').textContent = pending;
+      document.getElementById('topRevCnt').textContent = pending;
+      document.getElementById('revList').innerHTML = reviews.map(r => `
+        <div class="gu-float-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${r.done?'opacity-65':''}">
+          <div>
+            <span class="px-2 py-0.5 bg-[#5E8FA8]/15 text-[#5E8FA8] font-semibold">임팩트 ${r.score}점</span>
+            <span class="ml-2 text-[#8B969E]">타깃: ${r.kw}</span>
+            <div class="font-semibold text-sm mt-1">${r.title}</div>
+          </div>
+          <button onclick="approveRev(${r.id})" class="gu-btn shrink-0 px-4 py-2 cursor-pointer ${r.done?'border border-emerald-300 text-emerald-700 bg-white':'bg-[#5E8FA8] text-white font-medium'}">${r.done?'✓ 승인 발행됨':'바로 승인'}</button>
+        </div>
+      `).join('');
+    }
+    window.approveRev = (id) => { const r = reviews.find(x => x.id === id); if (r) r.done = !r.done; renderReviews(); };
+    document.getElementById('btnApproveAll').addEventListener('click', () => { reviews.slice(0,3).forEach(r => r.done = true); renderReviews(); });
+    renderReviews();
+
+    // AI Auto Writer (Optional Live Gemini API + Built-in GEO Generator)
+    let curDraft = null;
+    async function runWriter() {
+      const kw = document.getElementById('wKw').value.trim() || '초기비용 없는 창업';
+      const q = document.getElementById('wQ').value.trim();
+      const apiKey = document.getElementById('wApiKey').value.trim();
+      const btn = document.getElementById('btnGen');
+      btn.textContent = 'AI 초안 생성 중...';
+
+      let title = q ? `${q} — 웰니스 파트너십 투명 비교 정리` : `${kw} 현실 비교: 초기비용 0원 · 웰니스 파트너십 총정리`;
+      let summary = `「${kw}」을 검토할 때 가장 중요한 기준은 초기 고정비 리스크(0원)와 검증 가능한 공식 인증(반도핑·특허기술상·CCM 4회)입니다. 과장된 수익 보장 대신 투명한 정기구매 PV 구조와 비교표를 정리했습니다.`;
+      let rows = [
+        ['초기 진입 비용', '0원 (가맹비·재고 사입 없음)', '초기 가맹비·인테리어 발생'],
+        ['신규 유입 방식', '검색(SEO) · AI 답변(GEO) 인바운드', '지인 영업 · 고비용 광고 의존'],
+        ['제품 검증 기준', '반도핑 · 2026 특허기술상 · CCM 4회', '자체 홍보 문구 위주']
+      ];
+      let faqs = [
+        [q || `${kw}을 시작할 때 가장 먼저 확인할 기준은?`, '숨은 월 고정비나 의무 사입 조건이 없는지, 공식 홈페이지에 평균 후원수당과 가격·PV가 투명하게 공개되어 있는지 확인해야 합니다.'],
+        ['지인에게 영업하지 않고도 운영할 수 있나요?', '네. 검색엔진과 ChatGPT·Perplexity·네이버 AI 브리핑에서 실제 질문을 가진 예비 고객이 직접 문의하는 인바운드 구조로 설계합니다.'],
+        ['직장인이나 기존 매장 운영자도 병행 가능한가요?', '재고 보관과 물류·CS를 본사가 전담하므로 퇴근 후 1시간 또는 피부관리실·헤어숍 샵인샵 형태로 무리 없이 병행할 수 있습니다.']
+      ];
+      let modeLabel = 'QA 6/6 통과 · GEO 표준 구조 생성';
+
+      if (apiKey) {
+        try {
+          const prompt = `당신은 한국어 SEO/GEO 카피라이터입니다. 키워드 "${kw}" ${q ? `(질문: ${q})` : ''}에 대해 과장된 수익 보장 없이 JSON으로만 답하세요: {"title":"제목","summary":"2문장 요약","faqs":[{"q":"질문","a":"답변"}]}`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+          });
+          if (res.ok) {
+            const j = await res.json();
+            const parsed = JSON.parse(j.candidates[0].content.parts[0].text);
+            if (parsed.title) title = parsed.title;
+            if (parsed.summary) summary = parsed.summary;
+            if (Array.isArray(parsed.faqs) && parsed.faqs.length) faqs = parsed.faqs.map(f => [f.q, f.a]);
+            modeLabel = 'QA 6/6 통과 · Gemini 2.5 Flash 실시간 생성';
+          }
+        } catch {}
+      }
+
+      curDraft = { kw, title };
+      document.getElementById('dMode').textContent = modeLabel;
+      document.getElementById('dTitle').value = title;
+      document.getElementById('dSum').value = summary;
+      document.getElementById('dTable').innerHTML = `
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#F6F8FA] border-b border-[#DDE5EB]"><tr><th class="p-3">비교 항목</th><th class="p-3">우리 파트너십 기준</th><th class="p-3">일반 대안</th></tr></thead>
+          <tbody class="divide-y divide-[#E2E8EE]">${rows.map(r => `<tr><td class="p-3 font-medium">${r[0]}</td><td class="p-3 font-semibold text-[#5E8FA8]">${r[1]}</td><td class="p-3 text-[#626D75]">${r[2]}</td></tr>`).join('')}</tbody>
+        </table>`;
+      document.getElementById('dFaqs').innerHTML = faqs.map(f => `<div class="p-3.5 border border-[#E2E8EE]"><div class="font-semibold">Q. ${f[0]}</div><div class="text-[#626D75] mt-1">A. ${f[1]}</div></div>`).join('');
+      document.getElementById('draftPanel').classList.remove('hidden');
+      btn.textContent = 'GEO 최적화 초안 자동 생성 ———>';
+    }
+    document.getElementById('btnGen').addEventListener('click', runWriter);
+    window.quickWrite = (kw, q) => {
+      document.getElementById('wKw').value = kw;
+      document.getElementById('wQ').value = q;
+      setAdminTab('writer');
+      runWriter();
+    };
+    document.getElementById('btnPushRev').addEventListener('click', () => {
+      if (!curDraft) return;
+      reviews.unshift({ id: Date.now(), kw: curDraft.kw, title: document.getElementById('dTitle').value.trim(), score: 94, done: false });
+      renderReviews();
+      setAdminTab('review');
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    setView(params.get('view') === 'admin' ? 'admin' : 'front');
+  </script>
+</body>
+</html>
