@@ -359,8 +359,11 @@
               <h1 class="text-2xl sm:text-3xl font-light"><strong id="admTitle" class="font-semibold">오늘의 영업 처방</strong> <span class="text-[#5E8FA8]">.</span></h1>
               <p id="admSub" class="text-xs sm:text-sm text-[#626D75] mt-1">기대 상담·손실 회피 순으로 지금 실행할 3가지만 정제했습니다.</p>
             </div>
-            <div class="text-xs bg-white px-4 py-2 gu-float-card whitespace-nowrap">
-              예상 추가 상담 <strong id="simLeadBadge" class="ml-1.5 text-[#5E8FA8]">+0.0건 / 월</strong>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="document.getElementById('adminGuideModal').classList.remove('hidden')" class="gu-btn px-3.5 py-2 border border-[#5E8FA8] bg-white text-[#5E8FA8] text-xs font-semibold cursor-pointer whitespace-nowrap">? 어드민 사용 안내</button>
+              <div class="text-xs bg-white px-4 py-2 gu-float-card whitespace-nowrap">
+                예상 추가 상담 <strong id="simLeadBadge" class="ml-1.5 text-[#5E8FA8]">+0.0건 / 월</strong>
+              </div>
             </div>
           </div>
           <div class="flex gap-5 sm:gap-7 text-xs overflow-x-auto whitespace-nowrap">
@@ -377,6 +380,26 @@
       <div class="px-4 sm:px-6 lg:px-10 py-6 sm:py-8 max-w-5xl mx-auto space-y-6">
         <!-- TAB 1: HOME -->
         <section id="atab-home" class="space-y-6">
+          <!-- Plain-Korean 30s Guide Banner -->
+          <div id="admOnboardBox" class="bg-white border-l-4 border-[#5E8FA8] p-5 gu-float-card space-y-3 text-xs">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-[#161B1F]">처음 보시는 분을 위한 30초 어드민 안내</div>
+                <p class="text-[#626D75] mt-1 leading-relaxed">
+                  기존 마케팅 대시보드처럼 복잡한 그래프를 직접 해석할 필요가 없습니다.
+                  이 화면은 <strong class="text-[#161B1F]">“그래서 오늘 버튼 하나만 누른다면 뭘 해야 상담이 늘까?”</strong>를 데이터로 계산해 <strong class="text-[#5E8FA8]">우선순위 TOP 3</strong>만 골라주는 의사결정 도구입니다.
+                </p>
+              </div>
+              <button onclick="document.getElementById('admOnboardBox').classList.add('hidden')" class="text-[#8B969E] hover:text-[#161B1F] shrink-0 cursor-pointer">접기 ✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+              <div class="bg-[#F6F8FA] p-3 border border-[#E2E8EE]"><strong class="text-[#5E8FA8]">1단계 · 오늘의 처방</strong><div class="text-[#626D75] mt-0.5">가장 효과가 큰 TOP 3 버튼 클릭</div></div>
+              <div class="bg-[#F6F8FA] p-3 border border-[#E2E8EE]"><strong class="text-[#5E8FA8]">2단계 · AI 측정·글쓰기</strong><div class="text-[#626D75] mt-0.5">AI가 추천 안 해주는 질문 글 자동 생성</div></div>
+              <div class="bg-[#F6F8FA] p-3 border border-[#E2E8EE]"><strong class="text-[#5E8FA8]">3단계 · 1분 컷 검수</strong><div class="text-[#626D75] mt-0.5">상위 3편만 빠르게 확인 후 발행</div></div>
+              <div class="bg-[#F6F8FA] p-3 border border-[#E2E8EE]"><strong class="text-[#5E8FA8]">4단계 · 상담함 응대</strong><div class="text-[#626D75] mt-0.5">홈페이지 신규 문의를 단계별 관리</div></div>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="gu-float-card p-5 min-w-0">
               <div class="flex justify-between gap-2 text-xs text-[#626D75]"><span>이번 달 상담 신청</span><span class="text-[#5E8FA8] font-medium">2.80%</span></div>
@@ -391,12 +414,12 @@
             <div class="gu-float-card p-5 min-w-0">
               <div class="flex justify-between gap-2 text-xs text-[#626D75]"><span>AI 추천 점유 (GEO)</span><span class="text-[#5E8FA8] font-medium">브랜드 100%</span></div>
               <div class="text-2xl font-semibold mt-2 tabular-nums">14% <span class="text-xs text-rose-700 font-normal">부업 6%</span></div>
-              <div class="text-xs text-[#8B969E] mt-1.5">경쟁사 점유 AI 슬롯 17개</div>
+              <div class="text-xs text-[#8B969E] mt-1.5">ChatGPT·제미나이 등에 물었을 때 우리 브랜드가 추천되는 비율</div>
             </div>
             <div class="bg-[#5E8FA8] text-white p-5 shadow-md min-w-0">
               <div class="flex justify-between gap-2 text-xs text-white/80"><span>놓치고 있는 기회비용</span><span>손실 회피</span></div>
               <div id="kpiLoss" class="text-2xl font-semibold mt-2 tabular-nums whitespace-nowrap">-2,055만 원</div>
-              <div class="text-xs text-white/80 mt-1.5">검수 지연 · AI 질문 공백 환산</div>
+              <div class="text-xs text-white/80 mt-1.5">대기 글·미공략 질문을 방치할 때 놓치는 월 예상 상담 가치</div>
             </div>
           </div>
 
@@ -517,11 +540,42 @@
               <div class="bg-[#F6F8FA] border border-[#DDE5EB] p-4"><div class="text-[#626D75]">gu.clinic 스타일 에디토리얼 랜딩 (처치군)</div><div class="text-xl font-bold text-[#5E8FA8] mt-1">+74.0%</div></div>
               <div class="border border-[#DDE5EB] p-4"><div class="text-[#626D75]">일반 쇼핑몰형 랜딩 (대조군)</div><div class="text-xl font-bold mt-1">+12.0%</div></div>
             </div>
+            <p class="text-xs text-[#626D75] leading-relaxed pt-1">
+              <strong>쉽게 읽는 법:</strong> “그냥 시즌이라 문의가 늘어난 것 아닌가요?”라는 의문을 검증하는 지표입니다. 시장 자연 증가(+12.0%)를 빼고도 우리 디자인·콘텐츠 개선이 순수하게 <strong>+62.0%p</strong> 더 많은 상담을 끌어냈다는 뜻입니다.
+            </p>
           </div>
         </section>
       </div>
     </main>
   </div>
+
+    <!-- Admin Plain-Korean Glossary & Usage Modal -->
+    <div id="adminGuideModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) this.classList.add('hidden')">
+      <div class="bg-white w-full max-w-xl max-h-[85vh] overflow-y-auto gu-float-card p-6 sm:p-8 space-y-5 text-xs sm:text-sm">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E2E8EE]">
+          <h3 class="text-lg font-bold">어드민 핵심 용어 · 사용 안내</h3>
+          <button onclick="document.getElementById('adminGuideModal').classList.add('hidden')" class="px-2.5 py-1 text-xs border border-[#DDE5EB] text-[#626D75] cursor-pointer">닫기 ✕</button>
+        </div>
+        <div class="space-y-3.5 text-[#3B454D] leading-relaxed">
+          <div class="p-3.5 bg-[#F6F8FA] border border-[#E2E8EE]">
+            <div class="font-bold text-[#161B1F]">1. 임팩트 점수 (0~100점) &amp; 노이즈 제외</div>
+            <p class="mt-1">검색량 × 순위 상승 여지 × 상담 전환율을 곱해 산출합니다. 노출 1~2회짜리 사소한 변동(노이즈)은 자동으로 걸러내고, 진짜 돈·상담이 되는 TOP 3만 띄웁니다.</p>
+          </div>
+          <div class="p-3.5 bg-[#F6F8FA] border border-[#E2E8EE]">
+            <div class="font-bold text-[#161B1F]">2. AI 추천 점유율 (GEO)</div>
+            <p class="mt-1">사람들이 ChatGPT·Gemini·Perplexity·네이버 AI 브리핑에 “무자본 창업 추천해줘”처럼 물었을 때 우리 브랜드가 답변에 언급·인용되는 비율입니다.</p>
+          </div>
+          <div class="p-3.5 bg-[#F6F8FA] border border-[#E2E8EE]">
+            <div class="font-bold text-[#161B1F]">3. 놓치고 있는 기회비용 (손실 회피)</div>
+            <p class="mt-1">이미 작성된 글이 검수 대기 상태로 방치되거나 AI 질문이 비어 있을 때, 매달 놓치고 있는 예상 상담 건수를 평균 기대 매출(LTV)로 환산해 보여줍니다.</p>
+          </div>
+          <div class="p-3.5 bg-[#F6F8FA] border border-[#E2E8EE]">
+            <div class="font-bold text-[#161B1F]">4. 이중차분(DiD) 순수 효과 검증</div>
+            <p class="mt-1">계절이나 경기 변동 때문에 자연히 늘어난 수치를 빼고, 홈페이지 디자인·콘텐츠 보강이 순수하게 만들어낸 상담 증가분만 분리해 증명하는 계량경제학 기법입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
   <script>
     // Front Plans
