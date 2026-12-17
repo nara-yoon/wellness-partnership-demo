@@ -187,6 +187,57 @@
       </div>
     </section>
 
+    <!-- 4.2. AMORE-INSPIRED 30-SECOND PARTNER TYPE QUIZ -->
+    <section id="quiz" class="bg-white border-t border-[#EFECE9] py-20 sm:py-24">
+      <div class="max-w-4xl mx-auto px-5 sm:px-10 space-y-8">
+        <div class="text-center space-y-2.5">
+          <span class="inline-block px-3 py-1 bg-[#9C8278]/12 text-[#9C8278] text-xs font-medium">30초 성향 진단</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">나에게 맞는 파트너 유형 찾기</h2>
+          <p class="text-sm text-[#76716D]">질문 3가지만 고르시면 현재 상황에 가장 무리 없는 시작 방법과 추천 입문 조합을 알려드립니다.</p>
+        </div>
+
+        <div class="gu-float-card border border-[#EFECE9] p-6 sm:p-10 space-y-6">
+          <div id="quizPlay" class="space-y-6">
+            <div class="flex items-center justify-between text-xs text-[#9A938D]">
+              <span id="qStepLabel" class="font-semibold text-[#9C8278]">질문 1 / 3</span>
+              <div class="w-32 h-1.5 bg-[#FAF9F7] overflow-hidden"><div id="qProgress" class="h-full bg-[#9C8278] transition-all duration-300" style="width:33%"></div></div>
+            </div>
+            <h3 id="qText" class="text-lg sm:text-xl font-bold leading-snug text-[#1A1918]"></h3>
+            <div id="qOptions" class="space-y-3 text-sm"></div>
+          </div>
+
+          <div id="quizResult" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#EFECE9]">
+              <span class="px-3 py-1 bg-[#9C8278] text-white text-xs font-medium">진단 결과</span>
+              <button onclick="resetQuiz()" class="text-xs text-[#76716D] underline cursor-pointer">다시 테스트하기</button>
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs text-[#9C8278] font-semibold" id="rTag"></div>
+              <h3 class="text-2xl font-bold tracking-tight" id="rTitle"></h3>
+              <p class="text-sm text-[#4A4643] leading-relaxed pt-1" id="rDesc"></p>
+            </div>
+            <div class="bg-[#FAF9F7] border border-[#E9E4DF] p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div>
+                <div class="text-[#9A938D]">추천 시작 방식</div>
+                <div id="rStart" class="font-semibold text-sm text-[#1A1918] mt-1"></div>
+              </div>
+              <div>
+                <div class="text-[#9A938D]">추천 입문 조합</div>
+                <div id="rStarter" class="font-semibold text-sm text-[#9C8278] mt-1"></div>
+              </div>
+            </div>
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-[#76716D]">아래 버튼을 누르면 진단 결과가 상담 폼에 자동 입력됩니다.</span>
+              <button id="rApplyBtn" class="gu-btn gu-cta-pulse inline-flex items-center gap-2.5 px-7 py-4 bg-[#9C8278] text-white text-sm sm:text-base font-bold cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                <span>내 유형 맞춤 1:1 로드맵 받기 ———&gt;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4.5. PUBLISHED GEO INSIGHTS / ARTICLES SECTION -->
     <section id="insights" class="bg-[#FAF9F7] border-t border-[#EFECE9] py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-10">
@@ -224,7 +275,7 @@
     </div>
 
     <!-- 5. 3-FIELD CONSULTATION SECTION -->
-    <section id="consult" class="bg-[#FAF9F7] border-t border-[#EFECE9] py-20 sm:py-24">
+    <section id="consult" class="bg-[#FAF9F7] border-t border-[#EFECE9] pt-20 pb-28 sm:py-24">
       <div class="max-w-6xl mx-auto px-5 sm:px-10 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
         <div class="md:col-span-5 space-y-3">
           <h2 class="text-2xl font-bold tracking-tight">1:1 파트너십 상담 예약</h2>
@@ -253,6 +304,14 @@
       <div class="w-5 h-px bg-white/25"></div>
       <a href="#top" class="font-bold text-xs opacity-90 hover:opacity-100">↑</a>
     </div>
+    <!-- Nu Skin-inspired Mobile App-Style Bottom Navigation Bar -->
+    <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E9E4DF] grid grid-cols-4 text-[11px] text-center">
+      <a href="#top" class="py-2.5 flex flex-col items-center gap-0.5 text-[#76716D]"><span class="font-bold text-xs text-[#1A1918]">홈</span><span>메인</span></a>
+      <a href="#quiz" class="py-2.5 flex flex-col items-center gap-0.5 text-[#76716D]"><span class="font-bold text-xs text-[#9C8278]">30초</span><span>유형진단</span></a>
+      <a href="#insights" class="py-2.5 flex flex-col items-center gap-0.5 text-[#76716D]"><span class="font-bold text-xs text-[#1A1918]">매거진</span><span>칼럼 4편</span></a>
+      <a href="#consult" class="py-2.5 flex flex-col items-center gap-0.5 bg-[#9C8278] text-white"><span class="font-bold text-xs">상담</span><span>무료예약</span></a>
+    </nav>
+
   </div>
 
   <!-- ==================== FULL INTERACTIVE ADMIN (/admin) ==================== -->
@@ -1083,6 +1142,111 @@
       document.getElementById('articleModal').classList.add('hidden');
       document.body.style.overflow = '';
     };
+
+
+    // 30-Second Partner Type Quiz Logic
+    const quizQuestions = [
+      {
+        q: '지금 가장 먼저 해결하고 싶은 고민은 무엇인가요?',
+        opts: [
+          { type: 'consumer', label: '매달 나가는 생필품·영양제 지출을 알뜰하게 줄이고 싶어요' },
+          { type: 'editor', label: '퇴근 후 하루 1시간, 지인 영업 없이 온라인 부업을 해보고 싶어요' },
+          { type: 'shop', label: '운영 중인 매장(피부·헤어·네일 등)에 재고 없는 샵인샵을 붙이고 싶어요' }
+        ]
+      },
+      {
+        q: '가장 편하게 느끼는 활동 방식은 어느 쪽인가요?',
+        opts: [
+          { type: 'consumer', label: '가족과 내가 먼저 써보고, 마음에 드는 제품만 꾸준히 챙기기' },
+          { type: 'editor', label: '블로그·SNS·검색 글쓰기 등 100% 비대면 온라인 중심 활동' },
+          { type: 'shop', label: '매장 단골 손님에게 체험·샘플링으로 자연스럽게 홈케어 안내' }
+        ]
+      },
+      {
+        q: '시작할 때 가장 중요하게 따져보는 기준은?',
+        opts: [
+          { type: 'consumer', label: '가격 합리성과 반도핑·특허 같은 객관적인 제품 인증 기록' },
+          { type: 'editor', label: '초기 비용 0원, 배송·CS 걱정 없이 혼자 굴릴 수 있는 시스템' },
+          { type: 'shop', label: '초도 사입비와 유통기한 재고 손실이 전혀 없는 구조' }
+        ]
+      }
+    ];
+
+    const quizProfiles = {
+      consumer: {
+        tag: 'TYPE A · 합리적 소비자 전환',
+        title: '스마트 생활비 방어형',
+        desc: '부담스러운 사업 권유보다 실제 품질과 가격을 먼저 확인하는 꼼꼼한 타입입니다. 평소 쓰던 생필품·건기식 중 2~3가지만 3만 원대 무료배송 정기구매로 옮겨 PV 혜택을 직접 체감하는 출발이 가장 잘 맞습니다.',
+        start: '일반 소비자 체험 → 정기구매 전환',
+        starter: '헤모힘 정기구매 1set · 유기농 발효 노니'
+      },
+      editor: {
+        tag: 'TYPE B · 비대면 인바운드 중심',
+        title: '1인 디지털 에디터형',
+        desc: '지인에게 연락하는 영업 방식보다 나만의 콘텐츠와 데이터로 먼저 찾아오는 분들과 대화하는 방식이 잘 맞는 타입입니다. 전용 어드민의 추천 키워드와 1분 컷 검수로 퇴근 후 하루 1시간 루틴을 만들기 좋습니다.',
+        start: '초기 비용 0원 · 온라인 인바운드 파트너십',
+        starter: '전용 홈페이지 + 어드민 1:1 온보딩 로드맵'
+      },
+      shop: {
+        tag: 'TYPE C · 기존 매장 객단가 시너지',
+        title: '무재고 샵인샵 파트너형',
+        desc: '이미 탄탄한 단골 고객을 보유한 1인 뷰티숍·관리실 원장님께 최적화된 타입입니다. 200~500만 원 초도 사입 대신 체험용 1세트만 비치하고, 고객 재구매는 본사 무료 직배송으로 연결해 재고 손실을 0으로 줄입니다.',
+        start: '체험 1세트 세팅 · 본사 직배송 연결',
+        starter: '앱솔루트 6종 · 더페임 5종 · 루트바이탈'
+      }
+    };
+
+    let qIdx = 0;
+    let qScores = { consumer: 0, editor: 0, shop: 0 };
+    let finalType = 'editor';
+
+    function renderQuizStep() {
+      const item = quizQuestions[qIdx];
+      document.getElementById('qStepLabel').textContent = `질문 ${qIdx + 1} / ${quizQuestions.length}`;
+      document.getElementById('qProgress').style.width = `${Math.round(((qIdx + 1) / quizQuestions.length) * 100)}%`;
+      document.getElementById('qText').textContent = item.q;
+      document.getElementById('qOptions').innerHTML = item.opts.map(o => `
+        <button type="button" onclick="pickQuiz('${o.type}')" class="gu-btn w-full text-left px-5 py-4 border border-[#E9E4DF] bg-[#FAF9F7] hover:border-[#9C8278] hover:bg-white transition-colors cursor-pointer flex items-center justify-between gap-3">
+          <span>${o.label}</span>
+          <span class="text-[#9C8278] shrink-0">→</span>
+        </button>
+      `).join('');
+    }
+
+    window.pickQuiz = (type) => {
+      qScores[type] += 1;
+      qIdx += 1;
+      if (qIdx < quizQuestions.length) {
+        renderQuizStep();
+      } else {
+        finalType = Object.entries(qScores).sort((a, b) => b[1] - a[1])[0][0];
+        const p = quizProfiles[finalType];
+        document.getElementById('rTag').textContent = p.tag;
+        document.getElementById('rTitle').textContent = p.title;
+        document.getElementById('rDesc').textContent = p.desc;
+        document.getElementById('rStart').textContent = p.start;
+        document.getElementById('rStarter').textContent = p.starter;
+        document.getElementById('quizPlay').classList.add('hidden');
+        document.getElementById('quizResult').classList.remove('hidden');
+      }
+    };
+
+    window.resetQuiz = () => {
+      qIdx = 0;
+      qScores = { consumer: 0, editor: 0, shop: 0 };
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizPlay').classList.remove('hidden');
+      renderQuizStep();
+    };
+
+    document.getElementById('rApplyBtn').addEventListener('click', () => {
+      const p = quizProfiles[finalType];
+      const ctxInput = document.getElementById('cCtx');
+      if (ctxInput) ctxInput.value = `[유형진단] ${p.title} (${p.start})`;
+      document.getElementById('consult').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    renderQuizStep();
 
     const params = new URLSearchParams(window.location.search);
     setView(params.get('view') === 'admin' ? 'admin' : 'front');
